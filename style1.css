@@ -254,121 +254,19 @@ body.nav-open #nav-burger span:nth-child(3){ transform:translateY(-7px) rotate(-
 }
 
 /* ---------------------------------------------------------
-   GALLERY — 3D rotating carousel
-   Rebuilt to use fluid clamp()-based sizing instead of fixed
-   pixel breakpoints, so it scales smoothly on every phone
-   width instead of just the handful we used to target. Arrows
-   are absolutely positioned over the stage so they no longer
-   steal horizontal space from it, and dots/counter now flow
-   naturally below instead of relying on a giant margin-top
-   hack to clear the absolutely-positioned stage.
+   TIMELINE — Education & Experience
 --------------------------------------------------------- */
-.gallery{ background:var(--bg-soft); overflow:hidden; position:relative; }
-
-/* Fluid stage dimensions — one set of numbers instead of four
-   separate breakpoints. Keeps the same ~520:580 aspect ratio
-   the original design used. */
-.carousel-3d{
-  --stage-w: clamp(210px, 58vw, 520px);
-  --stage-h: calc(var(--stage-w) * 1.115);
-
-  position:relative;
-  display:flex; align-items:center; justify-content:center;
-  width:100%;
-  max-width:1000px;
-  margin:0 auto;
-  padding-top:clamp(40px, 8vw, 90px);
-  height:calc(var(--stage-h) + clamp(40px, 8vw, 90px));
-  perspective:1400px;
-  touch-action:pan-y;
+.timeline{ background:var(--bg-soft); }
+.timeline-list{ max-width:800px; margin:0 auto; display:flex; flex-direction:column; gap:24px; }
+.timeline-item{
+  background:var(--card); border:1px solid var(--card-border); border-radius:var(--radius);
+  backdrop-filter:blur(var(--blur)); border-left:3px solid var(--accent);
+  padding:26px 30px; transition:transform .4s var(--ease-soft), border-color .3s ease, box-shadow .3s ease;
 }
-
-/* Soft spotlight glow behind the centered photo */
-.carousel-3d::before{
-  content:"";
-  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
-  width:min(70vw, 640px); height:min(70vw, 640px);
-  background:radial-gradient(circle, var(--accent-soft), transparent 70%);
-  filter:blur(10px);
-  pointer-events:none; z-index:0;
-}
-
-.carousel-stage{
-  position:relative; z-index:1;
-  width:var(--stage-w); height:var(--stage-h);
-  transform-style:preserve-3d; cursor:grab;
-}
-.carousel-stage:active{ cursor:grabbing; }
-
-.carousel-item{
-  position:absolute; inset:0; border-radius:clamp(12px, 2.4vw, 20px); overflow:hidden;
-  border:1px solid var(--card-border); box-shadow:var(--shadow);
-  transition:transform .7s var(--ease-soft), opacity .5s ease, border-color .4s ease, box-shadow .4s ease;
-  background:var(--card); backdrop-filter:blur(var(--blur));
-}
-.carousel-item.active{
-  border-color:var(--accent);
-  box-shadow:var(--shadow), var(--glow-1);
-}
-.carousel-item img{ width:100%; height:100%; object-fit:cover; }
-.carousel-fallback{
-  width:100%; height:100%; display:flex; align-items:center; justify-content:center;
-  font-size:2.4rem; background:linear-gradient(155deg, var(--accent-soft), var(--card));
-  color:var(--accent);
-}
-
-/* Arrows float over the stage edges instead of sitting in
-   normal flow, so the stage itself always gets full width. */
-.carousel-arrow{
-  position:absolute; top:50%; transform:translateY(-50%);
-  width:clamp(36px, 9vw, 46px); height:clamp(36px, 9vw, 46px);
-  border-radius:50%; border:1px solid var(--card-border);
-  background:var(--card); backdrop-filter:blur(var(--blur)); color:var(--ink);
-  display:flex; align-items:center; justify-content:center;
-  font-size:clamp(0.85rem, 2.4vw, 1rem);
-  transition:background .3s ease, transform .3s var(--ease-soft), box-shadow .3s ease, border-color .3s ease;
-  z-index:5;
-}
-.carousel-arrow.prev{ left:clamp(0px, 2vw, 18px); }
-.carousel-arrow.next{ right:clamp(0px, 2vw, 18px); }
-.carousel-arrow:hover{
-  background:var(--accent); color:#ffffff; border-color:transparent;
-  transform:translateY(-50%) scale(1.1); box-shadow:var(--glow-1);
-}
-.carousel-arrow:active{ transform:translateY(-50%) scale(0.96); }
-
-/* Dots + slide counter now sit in normal document flow right
-   below the carousel, no fixed-height hacks required. */
-.carousel-meta{
-  display:flex; align-items:center; justify-content:center; gap:16px;
-  margin-top:26px; flex-wrap:wrap;
-}
-.carousel-dots{ display:flex; justify-content:center; gap:8px; }
-.carousel-dots span{
-  width:7px; height:7px; border-radius:50%; background:var(--card-border); cursor:pointer;
-  transition:background .3s ease, transform .3s ease, box-shadow .3s ease;
-}
-.carousel-dots span:hover{ background:var(--ink-dim); transform:scale(1.2); }
-.carousel-dots span.active{ background:var(--accent); transform:scale(1.4); box-shadow:0 0 10px rgba(124,92,255,0.6); }
-
-.carousel-counter{
-  font-size:0.78rem; font-weight:600; letter-spacing:0.04em; color:var(--ink-faint);
-  padding:5px 14px; border-radius:999px;
-  background:var(--card); border:1px solid var(--card-border); backdrop-filter:blur(var(--blur));
-  font-variant-numeric:tabular-nums;
-}
-
-.carousel-hint{ text-align:center; margin-top:12px; color:var(--ink-faint); font-size:0.82rem; }
-.carousel-hint i{ margin-right:6px; color:var(--accent-2); }
-
-/* Only fine-tuning left for very small phones — the fluid
-   clamp() values above already handle the rest. */
-@media (max-width:420px){
-  .carousel-3d{ padding-top:clamp(28px, 8vw, 44px); }
-  .carousel-hint{ font-size:0.72rem; padding:0 10px; }
-  .carousel-meta{ gap:12px; }
-}
-
+.timeline-item:hover{ transform:translateX(6px); border-color:var(--accent-2); box-shadow:var(--glow-1); }
+.timeline-date{ font-size:0.8rem; font-weight:600; color:var(--accent-2); text-transform:uppercase; letter-spacing:0.06em; }
+.timeline-item h3{ font-size:1.15rem; margin:8px 0 8px; }
+.timeline-item p{ color:var(--ink-dim); font-size:0.9rem; line-height:1.75; }
 
 /* ---------------------------------------------------------
    ABOUT
@@ -681,8 +579,6 @@ body.nav-open #nav-burger span:nth-child(3){ transform:translateY(-7px) rotate(-
 .legend-item:hover{ transform:scale(1.06); color:var(--ink); }
 .legend-color{ width:14px; height:14px; border-radius:4px; border:1px solid rgba(255,255,255,0.1); }
 
-/* Zone colors — restored to the original six-hue set
-   (.first/.zone1 … .maijor/.zone6 class names unchanged) */
 .first, .zone1{ background:rgba(0,195,255,0.12); border:1px solid rgba(0,195,255,0.3); color:#a3e9ff; }
 .socund, .zone2{ background:rgba(245,92,255,0.12); border:1px solid rgba(245,92,255,0.3); color:#fcaeff; }
 .summer, .zone3{ background:rgba(255,166,0,0.12); border:1px solid rgba(255,166,0,0.3); color:#ffd07d; }
@@ -698,15 +594,31 @@ body.nav-open #nav-burger span:nth-child(3){ transform:translateY(-7px) rotate(-
 .legend-color.legend-reg{ background:#00ff66; box-shadow:0 0 8px rgba(0,255,102,0.5); }
 
 .modal{
-  display:none; position:fixed; z-index:1000; inset:0;
-  background-color:rgba(6,7,10,0.86); backdrop-filter:blur(10px);
-  align-items:center; justify-content:center;
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  background-color:rgba(6,7,10,0.86);
+  backdrop-filter:blur(10px);
+  align-items:center;
+  justify-content:center;
 }
 .modal-content{
-  background:var(--card); backdrop-filter:blur(var(--blur)); border:1px solid var(--card-border);
-  margin:auto; padding:30px; border-radius:var(--radius); max-width:450px; width:90%;
-  box-shadow:var(--shadow); text-align:right; direction:rtl;
-  transform:scale(0.85); opacity:0;
+  position:relative;
+  z-index:100000;
+  background:var(--card);
+  backdrop-filter:blur(var(--blur));
+  border:1px solid var(--card-border);
+  margin:auto;
+  padding:30px;
+  border-radius:var(--radius);
+  max-width:450px;
+  width:90%;
+  box-shadow:var(--shadow);
+  text-align:right;
+  direction:rtl;
+  transform:scale(0.85);
+  opacity:0;
   animation:zoomIn .4s var(--ease-soft) forwards;
 }
 @keyframes zoomIn{ to{ transform:scale(1); opacity:1; } }

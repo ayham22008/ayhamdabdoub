@@ -1,0 +1,186 @@
+<!--
+=============================================================
+  AYHAM DABDOUB — 3D ART SHOWCASE
+  3d.html
+  ---------------------------------------------------------
+  A dedicated page for 3D work, same design system as the main
+  portfolio (glass cards, header/nav, section-title pattern)
+  but its own red/amber palette (style3.css) and its own
+  sections: Live 3D Viewer, Render Results, Software &
+  Modeling Pipeline (Blender/3ds Max/Maya), and Lighting /
+  Texturing / Animation. Styled by style3.css, behavior by
+  app3.js.
+=============================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Art | Ayham Dabdoub</title>
+<link rel="icon" href="images/profile.png" type="image/png">
+    <link rel="stylesheet" href="style3.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header>
+<nav>
+<h2 class="logo">3D<span>.</span>ART</h2>
+<div class="nav-actions">
+<button id="nav-burger" type="button" aria-label="Toggle menu">
+<span></span><span></span><span></span>
+</button>
+<ul id="nav-links">
+<li><a href="index.html">Portfolio</a></li>
+<li><a href="#viewer">3D Viewer</a></li>
+<li><a href="#renders">Renders</a></li>
+<li><a href="#tools">Tools</a></li>
+<li><a href="#pipeline">Pipeline</a></li>
+<li><a href="#contact-us">Contact</a></li>
+</ul>
+</div>
+</nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero-3d" id="home">
+    <h1 data-aos="fade-up">3D Art &amp; <span>Modeling</span></h1>
+    <p data-aos="fade-up" data-aos-delay="100">
+        Sculpting worlds, one polygon at a time — a closer look at my 3D modeling,
+        texturing, lighting, and animation work using Blender, Autodesk Maya, and 3ds Max.
+    </p>
+    <div class="buttons" data-aos="fade-up" data-aos-delay="200">
+        <a href="#viewer" class="btn-primary"><i class="fa-solid fa-cube"></i> View Live Model</a>
+        <a href="#renders" class="btn-outline"><i class="fa-solid fa-images"></i> See Renders</a>
+    </div>
+</section>
+
+<!-- ================= LIVE 3D VIEWER ================= -->
+<section class="viewer-section" id="viewer">
+    <div class="section-title" data-aos="fade-up">
+        <h1>Live 3D <span>Viewer</span></h1>
+        <p>Drag to rotate, scroll to zoom, right-click drag to pan — a real model rendered live in your browser.</p>
+    </div>
+    <div class="viewer-wrap" data-aos="zoom-in">
+        <div class="viewer-canvas-box">
+            <canvas id="modelCanvas"></canvas>
+            <div class="viewer-overlay" id="viewerOverlay">
+                <span>No model loaded — showing preview shape</span>
+            </div>
+            <div class="viewer-controls">
+                <button id="autoRotateBtn" class="viewer-btn active" title="Toggle auto-rotate">
+                    <i class="fa-solid fa-rotate"></i>
+                </button>
+                <button id="resetViewBtn" class="viewer-btn" title="Reset view">
+                    <i class="fa-solid fa-arrows-to-circle"></i>
+                </button>
+            </div>
+        </div>
+        
+        <p class="viewer-hint">
+            <i class="fa-solid fa-computer-mouse"></i>
+            Drag to rotate · Scroll to zoom · Right-click drag to pan
+        </p>
+    </div>
+</section>
+
+<!-- ================= RENDER RESULTS ================= -->
+<section class="renders-section" id="renders">
+    <div class="section-title" data-aos="fade-up">
+        <h1>Render <span>Results</span></h1>
+        <p>Finished renders — click any piece to view it larger.</p>
+    </div>
+    <div class="renders-grid" id="rendersGrid">
+        <!-- Render tiles injected by JS from images/models/render-1.png ... render-8.png -->
+    </div>
+</section>
+
+<!-- ================= SOFTWARE & MODELING PIPELINE ================= -->
+<section class="pipeline-tools" id="tools">
+    <div class="section-title" data-aos="fade-up">
+        <h1>Modeling <span>Software</span></h1>
+        <p>Three tools, three roles — how each one fits into my 3D workflow.</p>
+    </div>
+    <div class="tools-grid">
+        <div class="tool-card" data-aos="fade-up">
+            <i class="fa-solid fa-cube"></i>
+            <h3>Blender</h3>
+            <p>My main tool for modeling, sculpting, and look-development — from blockout to final mesh, plus most of my lighting and rendering setups.</p>
+        </div>
+        <div class="tool-card" data-aos="fade-up" data-aos-delay="100">
+            <i class="fa-solid fa-city"></i>
+            <h3>3ds Max</h3>
+            <p>Used for hard-surface modeling, architectural and environment assets, where precise measurements and modifiers speed up the workflow.</p>
+        </div>
+        <div class="tool-card" data-aos="fade-up" data-aos-delay="200">
+            <i class="fa-solid fa-person-running"></i>
+            <h3>Autodesk Maya</h3>
+            <p>My go-to for character rigging and animation — skinning, weight painting, and keyframe work for anything that needs to move believably.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ================= LIGHTING / TEXTURING / ANIMATION ================= -->
+<section class="pipeline-stages" id="pipeline">
+    <div class="section-title" data-aos="fade-up">
+        <h1>Lighting, Texturing &amp; <span>Animation</span></h1>
+        <p>The three stages that turn a plain mesh into a finished shot.</p>
+    </div>
+    <div class="pipeline-stages-grid">
+        <div class="stage-card" data-aos="fade-up">
+            <i class="fa-solid fa-lightbulb"></i>
+            <h3>Lighting</h3>
+            <p>Three-point setups and HDRI environments to build mood — shaping how a model reads before a single texture is even applied.</p>
+        </div>
+        <div class="stage-card" data-aos="fade-up" data-aos-delay="100">
+            <i class="fa-solid fa-swatchbook"></i>
+            <h3>Texturing</h3>
+            <p>PBR materials, UV unwrapping, and hand-painted detail work to give surfaces weight, wear, and believable material properties.</p>
+        </div>
+        <div class="stage-card" data-aos="fade-up" data-aos-delay="200">
+            <i class="fa-solid fa-film"></i>
+            <h3>Animation</h3>
+            <p>Rigging, weight painting, and keyframe animation — bringing characters and props to life with motion that feels grounded.</p>
+        </div>
+    </div>
+</section>
+
+<!-- ================= LIGHTBOX (shared) ================= -->
+<div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <img src="" alt="" id="lightboxImage">
+</div>
+
+<!-- ================= CONTACT / BOTTOM BAR ================= -->
+<div class="bottom-bar">
+    <div class="Contact-Us" id="contact-us">
+        <h3>Contact me</h3>
+        <h1><span>Ayham Nidal Dabdoub</span></h1><br><br>
+        <a href="tel:+962790062346"><i class="fa fa-phone" aria-hidden="true"></i></a>
+        <a href="https://www.facebook.com/ayham.dabdoub.5/"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://www.instagram.com/ayham.dabdoub/"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://api.whatsapp.com/send/?phone=962790062346&text=Hi+Ayham%21+I+found+your+portfolio+and+would+like+to+contact+you.&type=phone_number&app_absent=0"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="https://www.linkedin.com/in/ayham-nidal-dabdoub-54457a252/"><i class="fa-brands fa-linkedin"></i></a>
+    </div>
+    <a href="index.html"><img src="images/profile.png" alt="Ayham Nidal Dabdoub" class="logo"></a>
+</div>
+
+<!-- ================= SCRIPTS ================= -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://unpkg.com/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://unpkg.com/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script>
+AOS.init({
+    duration: 1000,
+    once: true,
+    offset: 100
+});
+</script>
+<script src="app3.js"></script>
+
+</body>
+</html>

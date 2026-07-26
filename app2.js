@@ -1328,6 +1328,17 @@ loadModel("north");
     // Three.js/WebGL dependent — runs last so a failure here
     // (missing library, no WebGL support, etc.) can never block
     // any of the simpler, more important interactions above.
-    safeInit('initModelViewer', initModelViewer);
-  });
+function initModelViewer(){
+
+    const canvas = document.getElementById("modelCanvas");
+
+    if(!canvas){
+        console.warn("Model viewer canvas not found");
+        return;
+    }
+
+    console.log("Model Viewer initialized");
+
+    // Your Three.js code here
+}  });
 })();

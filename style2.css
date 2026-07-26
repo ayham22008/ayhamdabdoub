@@ -239,7 +239,7 @@ a:focus-visible, button:focus-visible, select:focus-visible{
 .wok-nav{
   display:flex; align-items:center; justify-content:space-between;
   padding:16px var(--edge);
-  max-width:1600px; margin:0 auto;
+  max-width:2000px; margin:0 auto;
 }
 .wok-brand{ display:flex; align-items:center; gap:12px; }
 .brand-mark{ width:60px; height:60px; filter:drop-shadow(0 0 8px rgba(0,255,136,0.4)); }
