@@ -57,41 +57,83 @@
         <a href="#renders" class="btn-outline"><i class="fa-solid fa-images"></i> See Renders</a>
     </div>
 </section>
-
 <!-- ================= LIVE 3D VIEWER ================= -->
 <section class="viewer-section" id="viewer">
     <div class="section-title" data-aos="fade-up">
         <h1>Live 3D <span>Viewer</span></h1>
-        <p>Drag to rotate, scroll to zoom, right-click drag to pan — a real model rendered live in your browser.</p>
+        <p>Drag to rotate, scroll to zoom, right-click drag to pan — six real models rendered live in your browser.</p>
     </div>
-    <div class="viewer-wrap" data-aos="zoom-in">
-        <div class="viewer-canvas-box">
-            <canvas id="modelCanvas"></canvas>
-            <div class="viewer-overlay" id="viewerOverlay">
-                <span>No model loaded — showing preview shape</span>
-            </div>
+    <div class="viewer-grid" data-aos="zoom-in">
+
+        <!-- 🔴 Each box loads its own model — edit the data-model path per box -->
+           <div class="viewer-canvas-box" data-model="images/house.glb">
+            <canvas></canvas>
+            <div class="viewer-overlay"><span>No model loaded</span></div>
             <div class="viewer-controls">
-                <button id="autoRotateBtn" class="viewer-btn active" title="Toggle auto-rotate">
-                    <i class="fa-solid fa-rotate"></i>
-                </button>
-                <button id="resetViewBtn" class="viewer-btn" title="Reset view">
-                    <i class="fa-solid fa-arrows-to-circle"></i>
-                </button>
+                <button class="viewer-btn auto-rotate-btn active" title="Toggle auto-rotate"><i class="fa-solid fa-rotate"></i></button>
+                <button class="viewer-btn reset-view-btn" title="Reset view"><i class="fa-solid fa-arrows-to-circle"></i></button>
             </div>
         </div>
-        
-        <p class="viewer-hint">
-            <i class="fa-solid fa-computer-mouse"></i>
-            Drag to rotate · Scroll to zoom · Right-click drag to pan
-        </p>
+
+        <div class="viewer-canvas-box" data-model="images/bear.glb">
+            <canvas></canvas>
+            <div class="viewer-overlay"><span>No model loaded</span></div>
+            <div class="viewer-controls">
+                <button class="viewer-btn auto-rotate-btn active" title="Toggle auto-rotate"><i class="fa-solid fa-rotate"></i></button>
+                <button class="viewer-btn reset-view-btn" title="Reset view"><i class="fa-solid fa-arrows-to-circle"></i></button>
+            </div>
+        </div>
+        <div class="viewer-canvas-box" data-model="images/bahaa.glb">
+            <canvas></canvas>
+            <div class="viewer-overlay"><span>No model loaded</span></div>
+            <div class="viewer-controls">
+                <button class="viewer-btn auto-rotate-btn active" title="Toggle auto-rotate"><i class="fa-solid fa-rotate"></i></button>
+                <button class="viewer-btn reset-view-btn" title="Reset view"><i class="fa-solid fa-arrows-to-circle"></i></button>
+            </div>
+        </div>
+
+        <div class="viewer-canvas-box" data-model="images/ayham.glb">
+            <canvas></canvas>
+            <div class="viewer-overlay"><span>No model loaded</span></div>
+            <div class="viewer-controls">
+                <button class="viewer-btn auto-rotate-btn active" title="Toggle auto-rotate"><i class="fa-solid fa-rotate"></i></button>
+                <button class="viewer-btn reset-view-btn" title="Reset view"><i class="fa-solid fa-arrows-to-circle"></i></button>
+            </div>
+        </div>
+
+        <div class="viewer-canvas-box" data-model="images/lalo.glb">
+            <canvas></canvas>
+            <div class="viewer-overlay"><span>No model loaded</span></div>
+            <div class="viewer-controls">
+                <button class="viewer-btn auto-rotate-btn active" title="Toggle auto-rotate"><i class="fa-solid fa-rotate"></i></button>
+                <button class="viewer-btn reset-view-btn" title="Reset view"><i class="fa-solid fa-arrows-to-circle"></i></button>
+            </div>
+        </div>
+
+        <div class="viewer-canvas-box" data-model="images/zaid.glb">
+            <canvas></canvas>
+            <div class="viewer-overlay"><span>No model loaded</span></div>
+            <div class="viewer-controls">
+                <button class="viewer-btn auto-rotate-btn active" title="Toggle auto-rotate"><i class="fa-solid fa-rotate"></i></button>
+                <button class="viewer-btn reset-view-btn" title="Reset view"><i class="fa-solid fa-arrows-to-circle"></i></button>
+            </div>
+        </div>
+
+      
+
     </div>
+    <p class="viewer-hint">
+        <i class="fa-solid fa-computer-mouse"></i>
+        Drag to rotate · Scroll to zoom · Right-click drag to pan
+    </p>
 </section>
+
 
 <!-- ================= RENDER RESULTS ================= -->
 <section class="renders-section" id="renders">
     <div class="section-title" data-aos="fade-up">
         <h1>Render <span>Results</span></h1>
-        <p>Finished renders — click any piece to view it larger.</p>
+        <p>Finished renders — turning 3D into reality.</p>
     </div>
     <div class="renders-grid" id="rendersGrid">
         <!-- Render tiles injected by JS from images/models/render-1.png ... render-8.png -->

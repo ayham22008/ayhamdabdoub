@@ -170,66 +170,74 @@ video.play().catch(() => {});
  
 /* ==========================================
    3D MODEL VIEWER — GLB / GLTF
+   Six independent viewers, one per .viewer-canvas-box[data-model].
    Same loading/fitting/animation-mixer logic as the main
-   portfolio's viewer. Only the lighting palette changed —
-   red key light, amber rim light — to match style3.css.
+   portfolio's single-model viewer, just wrapped in a
+   createViewer() function so it can be called once per box
+   instead of copy-pasted six times.
+
+   Performance note: 6 simultaneous WebGL contexts is heavy,
+   especially on phones — so each viewer's render loop pauses
+   automatically via IntersectionObserver whenever its box
+   scrolls out of view, and resumes when it scrolls back in.
    ========================================== */
-(function modelViewer() {
-  const canvas = document.getElementById('modelCanvas');
+function createViewer(box) {
+  const canvas = box.querySelector('canvas');
+  const overlay = box.querySelector('.viewer-overlay');
+  const autoRotateBtn = box.querySelector('.auto-rotate-btn');
+  const resetBtn = box.querySelector('.reset-view-btn');
+  const modelPath = box.dataset.model;
   if (!canvas || !window.THREE) return;
- 
-  const container = canvas.parentElement;
-  const overlay = document.getElementById('viewerOverlay');
-  const autoRotateBtn = document.getElementById('autoRotateBtn');
-  const resetBtn = document.getElementById('resetViewBtn');
- 
+
   let model = null;
   let mixer = null;
   let controls = null;
- 
+  let rafId = null;
+
   /* SCENE */
   const scene = new THREE.Scene();
   scene.background = null;
- 
+
   /* CAMERA */
   const camera = new THREE.PerspectiveCamera(45, 1, 0.01, 1000);
   camera.position.set(0, 1, 5);
- 
-  /* RENDERER */
+
+  /* RENDERER — pixel ratio capped a bit tighter than the
+     single-viewer version since six of these run at once */
   const renderer = new THREE.WebGLRenderer({
     canvas: canvas,
     antialias: true,
     alpha: true
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
- 
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+
   /* LIGHTING — red key accent, amber rim accent */
   const ambient = new THREE.AmbientLight(0xffffff, 0.5);
   scene.add(ambient);
- 
+
   const key = new THREE.DirectionalLight(0xffffff, 1.5);
   key.position.set(5, 8, 5);
   scene.add(key);
- 
+
   const accentLight = new THREE.PointLight(0xff3b3b, 2, 20);
   accentLight.position.set(-4, 3, -4);
   scene.add(accentLight);
- 
+
   const rimLight = new THREE.PointLight(0xffb020, 1.4, 20);
   rimLight.position.set(4, -2, 3);
   scene.add(rimLight);
- 
+
   /* FLOOR GRID */
   const grid = new THREE.GridHelper(10, 20, 0xff3b3b, 0x222222);
   grid.material.transparent = true;
   grid.material.opacity = 0.22;
- 
+
   /* 🔴 GRID POSITION */
-  grid.position.y = 0;
-  grid.position.x = 0;
-  grid.position.z = 0;
+  grid.position.y = -4;
+  grid.position.x = 0.2;
+  grid.position.z = 2.1;
   scene.add(grid);
- 
+
   /* CONTROLS */
   if (THREE.OrbitControls) {
     controls = new THREE.OrbitControls(camera, renderer.domElement);
@@ -240,55 +248,55 @@ video.play().catch(() => {});
     controls.minDistance = 1;
     controls.maxDistance = 20;
   }
- 
+
   /* LOAD MODEL */
   function loadModel() {
     if (!THREE.GLTFLoader) {
       console.error("GLTFLoader missing");
       return;
     }
- 
+
     const loader = new THREE.GLTFLoader();
- 
+
     if (overlay) {
       overlay.style.display = 'block';
       overlay.innerHTML = 'Loading Model 0%';
     }
- 
-    /* 🔴 MODEL PATH */
+
+    /* 🔴 MODEL PATH — comes from this box's data-model attribute */
     loader.load(
-      "images/bahaa.glb",
+      modelPath,
       function (gltf) {
         if (model) {
           scene.remove(model);
         }
- 
+
         model = gltf.scene;
         scene.add(model);
- 
+
         /* 🔴 MODEL SCALE PLACE */
         /*
         Example:
         model.scale.set(0.5,0.5,0.5);
         model.scale.set(2,2,2);
         */
- 
+
         model.traverse(child => {
           if (child.isMesh) {
             child.castShadow = true;
             child.receiveShadow = true;
           }
         });
- 
+
         if (gltf.animations.length) {
           mixer = new THREE.AnimationMixer(model);
           gltf.animations.forEach(anim => {
             mixer.clipAction(anim).play();
           });
         }
- 
+
         fitModel(model);
- 
+
         if (overlay) {
           overlay.style.display = 'none';
         }
@@ -302,38 +310,38 @@ video.play().catch(() => {});
         }
       },
       function (error) {
-        console.error("Model loading error:", error);
+        console.error("Model loading error:", error, modelPath);
         if (overlay) {
           overlay.innerHTML = "Model failed to load";
         }
       }
     );
   }
- 
+
   /* CAMERA FIT */
   function fitModel(object) {
-    const box = new THREE.Box3().setFromObject(object);
-    const size = box.getSize(new THREE.Vector3());
-    const center = box.getCenter(new THREE.Vector3());
- 
+    const box3 = new THREE.Box3().setFromObject(object);
+    const size = box3.getSize(new THREE.Vector3());
+    const center = box3.getCenter(new THREE.Vector3());
+
     object.position.sub(center);
- 
+
     const max = Math.max(size.x, size.y, size.z);
- 
+
     /* 🔴 CAMERA DISTANCE */
     const distance = max * 2.5;
- 
+
     camera.position.set(distance, distance * 0.7, distance);
     camera.near = max / 100;
     camera.far = max * 100;
     camera.updateProjectionMatrix();
- 
+
     if (controls) {
       controls.target.set(0, 0, 0);
       controls.update();
     }
   }
- 
+
   /* BUTTONS */
   if (autoRotateBtn) {
     autoRotateBtn.onclick = () => {
@@ -342,7 +350,7 @@ video.play().catch(() => {});
       autoRotateBtn.classList.toggle('active', controls.autoRotate);
     };
   }
- 
+
   if (resetBtn) {
     resetBtn.onclick = () => {
       if (model) {
@@ -350,40 +358,56 @@ video.play().catch(() => {});
       }
     };
   }
- 
-  /* RESIZE */
+
+  /* RESIZE — this box only */
   function resize() {
-    const w = container.clientWidth;
-    const h = container.clientHeight;
- 
+    const w = canvas.parentElement.clientWidth;
+    const h = canvas.parentElement.clientHeight;
+
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
   }
- 
+
   window.addEventListener('resize', resize);
   resize();
- 
+
   /* ANIMATION */
   const clock = new THREE.Clock();
- 
+
   function animate() {
-    requestAnimationFrame(animate);
+    rafId = requestAnimationFrame(animate);
     const delta = clock.getDelta();
- 
+
     if (mixer) {
       mixer.update(delta);
     }
- 
+
     if (controls) {
       controls.update();
     }
- 
+
     renderer.render(scene, camera);
   }
- 
-  animate();
- 
+
+  /* Pause/resume this viewer's render loop based on whether its
+     box is actually on screen, so 6 boxes don't all burn GPU
+     cycles for the ones you've scrolled past. */
+  const visibilityObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        if (!rafId) animate();
+      } else {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    });
+  }, { threshold: 0.1 });
+  visibilityObserver.observe(box);
+
   /* START VIEWER */
   loadModel();
-})();
+}
+
+document.querySelectorAll('.viewer-canvas-box[data-model]').forEach(createViewer);
+
