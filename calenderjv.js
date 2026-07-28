@@ -56,12 +56,8 @@
 function renderLegend(){
       legend.innerHTML = "";
       const items = [
-        { color: "#e1f8fe", label: "الفصل الاول" },
-        { color: "#f5e5f0", label: "الفصل الثاني" },
-        { color: "#fff3e0", label: "الفصل الصيفي" },
-        { color: "#e0e2ff", label: "الامتحانات النصفية" },
-        { color: "#ffe7e0", label: "الامتحانات النهائية" },
-        { color: "#f0ffe0", label: "فترة تسجيل " }
+        { color: "#a7edfffd", label: "portfolio in progress" },
+        { color: "#faaae0", label: "application period" },
       ];
       items.forEach(it=>{
         let div = document.createElement("div");
@@ -89,7 +85,7 @@ function renderLegend(){
       for(let m in grouped){
         const monthTitle = document.createElement("h3");
         monthTitle.textContent = m;
-        monthTitle.style.color = "#2e7d32";
+        monthTitle.style.color = "#3c23ac";
         eventsContainer.appendChild(monthTitle);
 
         grouped[m].forEach(d=>{
