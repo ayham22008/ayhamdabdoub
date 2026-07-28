@@ -303,7 +303,7 @@ function closeLightbox() {
     }
     /* 🔴 MODEL PATH */
     loader.load(
-      "images/bahaa.glb",
+      "images/bear.glb",
       function (gltf) {
         if (model) {
           scene.remove(model);

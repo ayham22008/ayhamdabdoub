@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="3D Art, Real-Time Game Development & Visual Effects Portfolio - High-end CGI, Unity engine interactive experiences, and character animation.">
+  <title>3D Artist & Game Developer | Interactive CGI Studio</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+  
+  <link rel="stylesheet" href="style6.css">
+</head>
+<body>
+
+  <div id="preloader" class="preloader">
+    <div class="loader-content">
+      <div class="loader-logo">
+        <svg class="loader-svg" viewBox="0 0 100 100">
+          <polygon points="50,10 90,30 90,70 50,90 10,70 10,30" class="cube-outline"></polygon>
+          <polyline points="50,10 50,50 90,30" class="cube-inner"></polyline>
+          <polyline points="50,50 10,30" class="cube-inner"></polyline>
+          <polyline points="50,50 50,90" class="cube-inner"></polyline>
+        </svg>
+      </div>
+      <div class="loader-progress"><div class="loader-bar" id="loaderBar"></div></div>
+      <p class="loader-text">Compiling Shader Shaders & 3D Assets...</p>
+    </div>
+  </div>
+
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <div id="particles-js" class="particles-bg"></div>
+
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <span class="logo-mark"><i class="fa-solid fa-cube"></i></span>
+        <span class="logo-text">AURA<span class="highlight">3D</span></span>
+      </a>
+      
+      <nav class="nav-menu" id="navMenu">
+        <a href="#hero" class="nav-link active">Home</a>
+        <a href="#capabilities" class="nav-link">Capabilities</a>
+        <a href="#pipeline" class="nav-link">Pipeline</a>
+        <a href="#tools" class="nav-link">Tools</a>
+        <a href="#projects" class="nav-link">3D Showcase</a>
+        <a href="#metrics" class="nav-link">Stats</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light mode">
+          <i class="fa-solid fa-moon moon-icon"></i>
+          <i class="fa-solid fa-sun sun-icon"></i>
+        </button>
+        <a href="#contact" class="btn btn-primary nav-cta">Launch Project</a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section id="hero" class="hero-section">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="grid-overlay"></div>
+    </div>
+    
+    <div class="container hero-container">
+      <div class="hero-content" data-aos="fade-right" data-aos-duration="1000">
+        <div class="hero-badge">
+          <span class="badge-dot"></span> Real-Time 3D & Interactive Game Development
+        </div>
+        <h1 class="hero-title">Architecting <span class="gradient-text">Virtual Realms</span> & CGI.</h1>
+        <p class="hero-subtitle">Bringing imaginary worlds to life with high-poly environment art, character modeling, physics-driven Unity engine mechanics, and real-time lighting pipelines.</p>
+        
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary btn-glow">
+            <span>Explore Showcase</span>
+            <i class="fa-solid fa-vr-cardboard"></i>
+          </a>
+          <a href="#pipeline" class="btn btn-secondary">
+            <span>Technical Pipeline</span>
+          </a>
+        </div>
+
+        <div class="hero-trust">
+          <p>Targeted for Next-Gen Consoles, Mobile Engines & VR Platforms</p>
+          <div class="trust-icons">
+            <i class="fa-brands fa-unity"></i>
+            <i class="fa-solid fa-gamepad"></i>
+            <i class="fa-solid fa-cube"></i>
+            <i class="fa-solid fa-vr-cardboard"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual" data-aos="fade-left" data-aos-duration="1000">
+        <div class="interactive-3d-card glass-panel gradient-border">
+          <div class="card-glow"></div>
+          <div class="viewport-3d-wrapper">
+            <div class="viewport-placeholder">
+              <div class="wireframe-cube">
+                <div class="cube-face front"></div>
+                <div class="cube-face back"></div>
+                <div class="cube-face right"></div>
+                <div class="cube-face left"></div>
+                <div class="cube-face top"></div>
+                <div class="cube-face bottom"></div>
+              </div>
+              <p class="render-engine-tag">PBR Realtime Renderer Active</p>
+            </div>
+            <button class="inspect-btn-pulse" id="heroInspectBtn" aria-label="Inspect Model">
+              <i class="fa-solid fa-expand"></i>
+            </button>
+          </div>
+          <div class="viewport-meta">
+            <span class="meta-tag">60.2k Polygons | 4K PBR Textures</span>
+            <span class="meta-title">Mecha Sentinel Character Rig</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="capabilities" class="section services-section dark-bg">
+    <div class="container">
+      <div class="section-header text-center" data-aos="fade-up">
+        <span class="section-tag">3D Engineering</span>
+        <h2 class="section-title">Core Development Capabilities</h2>
+        <p class="section-desc">From initial high-poly sculpting to fully optimized real-time game assets and physics systems.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <div class="service-card glass-panel gradient-border" data-aos="zoom-in" data-aos-delay="100">
+          <div class="service-number">01</div>
+          <i class="fa-solid fa-cube service-icon"></i>
+          <h3>3D Environment & Asset Modeling</h3>
+          <p>Architectural design, hard-surface props, organic terrains, and modular game level environments.</p>
+          <ul class="service-list">
+            <li><i class="fa-solid fa-check"></i> Modular Level Building</li>
+            <li><i class="fa-solid fa-check"></i> High-to-Low Poly Baking</li>
+            <li><i class="fa-solid fa-check"></i> Optimized LOD Generation</li>
+          </ul>
+        </div>
+
+        <div class="service-card glass-panel gradient-border" data-aos="zoom-in" data-aos-delay="200">
+          <div class="service-number">02</div>
+          <i class="fa-solid fa-gamepad service-icon"></i>
+          <h3>Unity Engine Game Development</h3>
+          <p>Gameplay logic, mechanics scripting, AI behavior, collision dynamics, and interactive UI frameworks.</p>
+          <ul class="service-list">
+            <li><i class="fa-solid fa-check"></i> C# Modular Architecture</li>
+            <li><i class="fa-solid fa-check"></i> Physics & Particle Systems</li>
+            <li><i class="fa-solid fa-check"></i> Cross-Platform Optimization</li>
+          </ul>
+        </div>
+
+        <div class="service-card glass-panel gradient-border" data-aos="zoom-in" data-aos-delay="300">
+          <div class="service-number">03</div>
+          <i class="fa-solid fa-user-ninja service-icon"></i>
+          <h3>Character Sculpting & Rigging</h3>
+          <p>Stylized & photorealistic character modeling with full skeleton rigging and blendshape facial controls.</p>
+          <ul class="service-list">
+            <li><i class="fa-solid fa-check"></i> ZBrush Organic Sculpting</li>
+            <li><i class="fa-solid fa-check"></i> Weight Painting & IK Rigs</li>
+            <li><i class="fa-solid fa-check"></i> Keyframe & Mocap Cleanups</li>
+          </ul>
+        </div>
+
+        <div class="service-card glass-panel gradient-border" data-aos="zoom-in" data-aos-delay="100">
+          <div class="service-number">04</div>
+          <i class="fa-solid fa-palette service-icon"></i>
+          <h3>PBR Texturing & Shading</h3>
+          <p>Substance Painter material creation with metallic, roughness, normal, and emissive texture maps.</p>
+          <ul class="service-list">
+            <li><i class="fa-solid fa-check"></i> 4K Photorealistic Materials</li>
+            <li><i class="fa-solid fa-check"></i> Custom Shader Graph Logic</li>
+            <li><i class="fa-solid fa-check"></i> Non-Destructive UV Unwrapping</li>
+          </ul>
+        </div>
+
+        <div class="service-card glass-panel gradient-border" data-aos="zoom-in" data-aos-delay="200">
+          <div class="service-number">05</div>
+          <i class="fa-solid fa-sun service-icon"></i>
+          <h3>Real-Time Lighting & VFX</h3>
+          <p>Dynamic volumetric lighting, baked lightmaps, global illumination, and custom HLSL visual effects.</p>
+          <ul class="service-list">
+            <li><i class="fa-solid fa-check"></i> Volumetric Fog & Bloom</li>
+            <li><i class="fa-solid fa-check"></i> Raytracing Implementation</li>
+            <li><i class="fa-solid fa-check"></i> Post-Processing Stacks</li>
+          </ul>
+        </div>
+
+        <div class="service-card glass-panel gradient-border" data-aos="zoom-in" data-aos-delay="300">
+          <div class="service-number">06</div>
+          <i class="fa-solid fa-vr-cardboard service-icon"></i>
+          <h3>VR & AR Immersive Experiences</h3>
+          <p>Spatial 3D interactivity, head-mounted display setups, gesture tracking, and augmented reality assets.</p>
+          <ul class="service-list">
+            <li><i class="fa-solid fa-check"></i> Meta Quest & OpenXR Ready</li>
+            <li><i class="fa-solid fa-check"></i> 90+ FPS Performance Tuning</li>
+            <li><i class="fa-solid fa-check"></i> Haptic Feedback Integration</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pipeline" class="section pipeline-section">
+    <div class="container">
+      <div class="section-header text-center" data-aos="fade-up">
+        <span class="section-tag">Methodology</span>
+        <h2 class="section-title">The 3D Production Pipeline</h2>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item" data-aos="fade-right">
+          <div class="timeline-dot">1</div>
+          <div class="timeline-content glass-card">
+            <span class="step-badge">Stage 01</span>
+            <h3>Concept & Blockout</h3>
+            <p>Gathering references, defining poly budgets, and modeling greybox proxy shapes for scale and composition.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-aos="fade-left">
+          <div class="timeline-dot">2</div>
+          <div class="timeline-content glass-card">
+            <span class="step-badge">Stage 02</span>
+            <h3>High/Low Sculpt & UV Prep</h3>
+            <p>Sculpting fine details in Blender/ZBrush, retopologizing for clean quad geometry, and UV unwrapping.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-aos="fade-right">
+          <div class="timeline-dot">3</div>
+          <div class="timeline-content glass-card">
+            <span class="step-badge">Stage 03</span>
+            <h3>PBR Texturing & Baking</h3>
+            <p>Baking normal and ambient occlusion maps, generating PBR surface channels in Substance Painter.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-aos="fade-left">
+          <div class="timeline-dot">4</div>
+          <div class="timeline-content glass-card">
+            <span class="step-badge">Stage 04</span>
+            <h3>Engine Rigging & Scripting</h3>
+            <p>Importing into Unity, setting up skeletal joint systems, custom shaders, and programming mechanics.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-aos="fade-right">
+          <div class="timeline-dot">5</div>
+          <div class="timeline-content glass-card">
+            <span class="step-badge">Stage 05</span>
+            <h3>Lighting, Optimization & Polish</h3>
+            <p>Configuring light probes, optimizing draw calls, profiling frame rates, and final post-processing renders.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools" class="section software-section dark-bg">
+    <div class="container">
+      <div class="section-header text-center" data-aos="fade-up">
+        <span class="section-tag">Software Suite</span>
+        <h2 class="section-title">3D & Game Tech Stack</h2>
+      </div>
+
+      <div class="grid grid-5 text-center">
+        <div class="software-card glass-panel" data-aos="flip-left" data-aos-delay="100">
+          <div class="soft-icon bl"><i class="fa-solid fa-shapes"></i></div>
+          <h4>Blender</h4>
+          <span class="soft-level">Modeling & Cycles</span>
+        </div>
+
+        <div class="software-card glass-panel" data-aos="flip-left" data-aos-delay="200">
+          <div class="soft-icon un"><i class="fa-brands fa-unity"></i></div>
+          <h4>Unity Engine</h4>
+          <span class="soft-level">Game Dev & C#</span>
+        </div>
+
+        <div class="software-card glass-panel" data-aos="flip-left" data-aos-delay="300">
+          <div class="soft-icon my"><i class="fa-solid fa-vector-square"></i></div>
+          <h4>Autodesk Maya</h4>
+          <span class="soft-level">Animation & Rigging</span>
+        </div>
+
+        <div class="software-card glass-panel" data-aos="flip-left" data-aos-delay="400">
+          <div class="soft-icon max"><i class="fa-solid fa-cubes"></i></div>
+          <h4>3ds Max</h4>
+          <span class="soft-level">Hard Surface</span>
+        </div>
+
+        <div class="software-card glass-panel" data-aos="flip-left" data-aos-delay="500">
+          <div class="soft-icon sub"><i class="fa-solid fa-paint-roller"></i></div>
+          <h4>Substance</h4>
+          <span class="soft-level">PBR Texturing</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="section portfolio-section">
+    <div class="container">
+      <div class="section-header text-center" data-aos="fade-up">
+        <span class="section-tag">3D Interactive</span>
+        <h2 class="section-title">Featured 3D & Game Projects</h2>
+      </div>
+
+      <div class="grid grid-2">
+        <div class="project-3d-card glass-panel gradient-border" data-aos="fade-right">
+          <div class="card-media">
+            <div class="media-graphic bg-p1">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <button class="inspect-overlay-btn" data-project-id="p1">
+              <i class="fa-solid fa-cube"></i> Inspect 3D Model
+            </button>
+            <span class="tech-tag">Unity / C#</span>
+          </div>
+          <div class="card-body">
+            <span class="p-category">Real-Time Strategy Game</span>
+            <h3>War of Knowledge</h3>
+            <p>Tactical territorial conquest game built in Unity, featuring modular land indexing, custom AI pathfinding, and interactive battle maps.</p>
+          </div>
+        </div>
+
+        <div class="project-3d-card glass-panel gradient-border" data-aos="fade-left">
+          <div class="card-media">
+            <div class="media-graphic bg-p2">
+              <i class="fa-solid fa-robot"></i>
+            </div>
+            <button class="inspect-overlay-btn" data-project-id="p2">
+              <i class="fa-solid fa-cube"></i> Inspect 3D Model
+            </button>
+            <span class="tech-tag">Blender / PBR</span>
+          </div>
+          <div class="card-body">
+            <span class="p-category">Hard-Surface Character</span>
+            <h3>Cybernetic Infiltrator Rig</h3>
+            <p>High-poly mech character model sculpt with 4K procedural metallic textures and full Inverse Kinematics skeleton rig.</p>
+          </div>
+        </div>
+
+        <div class="project-3d-card glass-panel gradient-border" data-aos="fade-right">
+          <div class="card-media">
+            <div class="media-graphic bg-p3">
+              <i class="fa-solid fa-city"></i>
+            </div>
+            <button class="inspect-overlay-btn" data-project-id="p3">
+              <i class="fa-solid fa-cube"></i> Inspect 3D Model
+            </button>
+            <span class="tech-tag">3ds Max / Maya</span>
+          </div>
+          <div class="card-body">
+            <span class="p-category">Environment Art</span>
+            <h3>Neon Metro - Sci-Fi City</h3>
+            <p>Modular low-poly game environment complete with raytraced emissive lighting, atmospheric fog, and baked occlusion maps.</p>
+          </div>
+        </div>
+
+        <div class="project-3d-card glass-panel gradient-border" data-aos="fade-left">
+          <div class="card-media">
+            <div class="media-graphic bg-p4">
+              <i class="fa-solid fa-vr-cardboard"></i>
+            </div>
+            <button class="inspect-overlay-btn" data-project-id="p4">
+              <i class="fa-solid fa-cube"></i> Inspect 3D Model
+            </button>
+            <span class="tech-tag">Unity VR / XR</span>
+          </div>
+          <div class="card-body">
+            <span class="p-category">VR Simulation</span>
+            <h3>Zero-G Spatial Simulator</h3>
+            <p>Immersive virtual reality experience with real-time zero-gravity physics, interactive hand controls, and haptic engine feedback.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="metrics" class="section stats-section dark-bg">
+    <div class="container">
+      <div class="grid grid-4 text-center">
+        <div class="stat-card glass-card" data-aos="fade-up" data-aos-delay="100">
+          <div class="stat-number" data-target="180">0</div>
+          <div class="stat-label">3D Models Rendered</div>
+        </div>
+        <div class="stat-card glass-card" data-aos="fade-up" data-aos-delay="200">
+          <div class="stat-number" data-target="45">0</div>
+          <div class="stat-label">Unity Game Environments</div>
+        </div>
+        <div class="stat-card glass-card" data-aos="fade-up" data-aos-delay="300">
+          <div class="stat-number" data-target="99">0</div>
+          <div class="stat-label">% Optimization Score</div>
+        </div>
+        <div class="stat-card glass-card" data-aos="fade-up" data-aos-delay="400">
+          <div class="stat-number" data-target="60">0</div>
+          <div class="stat-label">Target FPS Benchmark</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal-3d" id="modal3D">
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="modal-container glass-panel">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <div class="modal-content-wrapper">
+        <div class="canvas-3d-sim font-mono">
+          <div class="sim-grid"></div>
+          <div class="sim-cube-wire">
+            <span>[REAL-TIME 3D VIEWPORT SIMULATION]</span>
+            <i class="fa-solid fa-cube viewport-icon-spin"></i>
+          </div>
+        </div>
+        <div class="modal-info">
+          <h3 id="modal3DTitle">Interactive Model Inspector</h3>
+          <p id="modal3DDesc">Loading wireframe mesh and PBR materials...</p>
+          <div class="modal-controls-row">
+            <button class="btn btn-secondary btn-sm" id="wireframeToggle"><i class="fa-solid fa-vector-square"></i> Wireframe Mode</button>
+            <button class="btn btn-secondary btn-sm" id="lightingToggle"><i class="fa-solid fa-sun"></i> Toggle Lighting</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="contact" class="section contact-cta-section">
+    <div class="container text-center" data-aos="zoom-in">
+      <div class="cta-box glass-panel gradient-border">
+        <span class="section-tag">Let's Build Worlds</span>
+        <h2>Ready to Build Your Next 3D Experience?</h2>
+        <p>From Unity game prototypes to production-ready 3D assets, let's create something extraordinary.</p>
+        <a href="mailto:3d@aurastudio.com" class="btn btn-primary btn-glow btn-lg">
+          <i class="fa-solid fa-paper-plane"></i> Initiate 3D Project
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <button class="scroll-top" id="scrollTopBtn" aria-label="Scroll to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <footer class="footer-section">
+    <div class="container text-center">
+      <p>&copy; 2026 Aura 3D Studio. Real-Time CGI & Interactive Game Development. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+  <script src="app6.js"></script>
+</body>
+</html>
