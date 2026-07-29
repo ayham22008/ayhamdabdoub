@@ -1,277 +1,321 @@
-/**
- * PAGE 1 JAVASCRIPT - BRANDING & LOGO SPECIALIST
- * Interactivity, Animations, and UI Controls
- */
+/* =========================================================
+   Ayham Dabdoub — Branding & Logo Design Scripts
+   app4.js
+   ---------------------------------------------------------
+   Standalone script for logo.html — reuses proven patterns
+   from the main portfolio (theme toggle, nav, image fallback,
+   lightbox, particle background) and adds page-specific
+   pieces: loading screen, mouse-follow glow, active-section
+   nav highlighting, animated stat counters, FAQ accordion,
+   and the filterable logo gallery.
+========================================================= */
 
-document.addEventListener('DOMContentLoaded', () => {
-  // Initialize AOS (Animate on Scroll)
-  AOS.init({
-    duration: 800,
-    easing: 'ease-in-out',
-    once: true,
-    offset: 100
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ==========================================
+   LOADING SCREEN
+   ========================================== */
+(function loader() {
+  const screen = document.getElementById('loadingScreen');
+  if (!screen) return;
+  const hide = () => screen.classList.add('loaded');
+  window.addEventListener('load', () => setTimeout(hide, 500));
+  setTimeout(hide, 2500); // safety net so it never traps the user
+})();
+
+/* ==========================================
+   AMBIENT PARTICLE BACKGROUND
+   Same technique as the rest of the portfolio, blue-toned here.
+   ========================================== */
+(function particles() {
+  const canvas = document.createElement('canvas');
+  canvas.id = 'bgParticles';
+  document.body.prepend(canvas);
+
+  const ctx = canvas.getContext('2d');
+  let width, height, dots, rafId;
+  const COLORS = ['rgba(59,130,246,', 'rgba(96,165,250,'];
+
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  }
+  function createDots() {
+    const count = Math.min(70, Math.floor((width * height) / 22000));
+    dots = Array.from({ length: count }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 1.6 + 0.6,
+      vx: (Math.random() - 0.5) * 0.12,
+      vy: (Math.random() - 0.5) * 0.12,
+      alpha: Math.random() * 0.4 + 0.12,
+      color: COLORS[Math.floor(Math.random() * COLORS.length)]
+    }));
+  }
+  function tick() {
+    ctx.clearRect(0, 0, width, height);
+    dots.forEach(d => {
+      d.x += d.vx; d.y += d.vy;
+      if (d.x < 0) d.x = width; if (d.x > width) d.x = 0;
+      if (d.y < 0) d.y = height; if (d.y > height) d.y = 0;
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fillStyle = d.color + d.alpha + ')';
+      ctx.fill();
+    });
+    rafId = requestAnimationFrame(tick);
+  }
+
+  resize();
+  createDots();
+  window.addEventListener('resize', () => { resize(); createDots(); });
+
+  if (reduceMotion) { tick(); cancelAnimationFrame(rafId); return; }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) cancelAnimationFrame(rafId); else tick();
   });
+  tick();
+})();
 
-  /* ==========================================================================
-     1. PRELOADER & LOADING BAR
-     ========================================================================== */
-  const preloader = document.getElementById('preloader');
-  const loaderBar = document.getElementById('loaderBar');
-  let progress = 0;
+/* ==========================================
+   MOUSE-FOLLOW GLOW
+   ========================================== */
+(function mouseGlow() {
+  const glow = document.getElementById('mouseGlow');
+  if (!glow || reduceMotion) return;
+  window.addEventListener('mousemove', e => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+    glow.classList.add('active');
+  });
+  window.addEventListener('mouseleave', () => glow.classList.remove('active'));
+})();
 
-  const progressInterval = setInterval(() => {
-    progress += Math.floor(Math.random() * 15) + 5;
-    if (progress >= 100) {
-      progress = 100;
-      loaderBar.style.width = `${progress}%`;
-      clearInterval(progressInterval);
-      
-      setTimeout(() => {
-        preloader.classList.add('hidden');
-      }, 400);
+/* ==========================================
+   THEME TOGGLE
+   ========================================== */
+(function theme() {
+  const btn = document.getElementById('theme-btn');
+  if (!btn) return;
+  const saved = localStorage.getItem('ayham-theme');
+  if (saved === 'light') {
+    document.documentElement.setAttribute('data-theme', 'light');
+    btn.textContent = '☀️';
+  }
+  btn.addEventListener('click', () => {
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    if (isLight) {
+      document.documentElement.removeAttribute('data-theme');
+      btn.textContent = '🌙';
+      localStorage.setItem('ayham-theme', 'dark');
     } else {
-      loaderBar.style.width = `${progress}%`;
+      document.documentElement.setAttribute('data-theme', 'light');
+      btn.textContent = '☀️';
+      localStorage.setItem('ayham-theme', 'light');
     }
-  }, 100);
-
-  /* ==========================================================================
-     2. CUSTOM MOUSE CURSOR
-     ========================================================================== */
-  const cursorDot = document.getElementById('cursorDot');
-  const cursorGlow = document.getElementById('cursorGlow');
-
-  window.addEventListener('mousemove', (e) => {
-    const { clientX: x, clientY: y } = e;
-    
-    cursorDot.style.left = `${x}px`;
-    cursorDot.style.top = `${y}px`;
-    
-    cursorGlow.animate({
-      left: `${x}px`,
-      top: `${y}px`
-    }, { duration: 500, fill: "forwards" });
   });
+})();
 
-  /* ==========================================================================
-     3. STICKY NAVBAR & MOBILE MENU
-     ========================================================================== */
-  const navbar = document.getElementById('navbar');
-  const hamburger = document.getElementById('hamburger');
-  const navMenu = document.getElementById('navMenu');
+/* ==========================================
+   MOBILE NAV
+   ========================================== */
+(function nav() {
+  const burger = document.getElementById('nav-burger');
+  const links = document.querySelectorAll('#nav-links a');
+  if (!burger) return;
+  burger.addEventListener('click', () => {
+    document.body.classList.toggle('nav-open');
+  });
+  links.forEach(a => {
+    a.addEventListener('click', () => {
+      document.body.classList.remove('nav-open');
+    });
+  });
+})();
+
+/* ==========================================
+   ACTIVE-SECTION NAV HIGHLIGHT
+   Highlights the nav link matching whichever section is
+   currently in view, using IntersectionObserver.
+   ========================================== */
+(function activeNav() {
   const navLinks = document.querySelectorAll('.nav-link');
+  if (!navLinks.length) return;
 
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
-    }
-    
-    // Active Link Scroll Spy
-    let current = '';
-    const sections = document.querySelectorAll('section');
-    sections.forEach(section => {
-      const sectionTop = section.offsetTop;
-      if (pageYOffset >= (sectionTop - 150)) {
-        current = section.getAttribute('id');
-      }
+  const sections = Array.from(navLinks)
+    .map(link => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+      });
     });
+  }, { rootMargin: '-45% 0px -50% 0px' });
 
-    navLinks.forEach(link => {
-      link.classList.remove('active');
-      if (link.getAttribute('href') === `#${current}`) {
-        link.classList.add('active');
-      }
-    });
+  sections.forEach(sec => observer.observe(sec));
+})();
+
+/* ==========================================
+   IMAGE FALLBACK
+   ========================================== */
+function attachImageFallback(img, emoji, extraClass) {
+  img.addEventListener('error', () => {
+    const fallback = document.createElement('div');
+    fallback.className = extraClass || 'fallback';
+    fallback.textContent = emoji || '🖼️';
+    img.replaceWith(fallback);
+  }, { once: true });
+}
+document.querySelectorAll('img[data-fallback]').forEach(img => {
+  attachImageFallback(img, img.dataset.fallback, 'img-fallback-emoji');
+});
+
+/* ==========================================
+   LIGHTBOX
+   ========================================== */
+const lightbox = document.getElementById('lightbox');
+const lightboxImage = document.getElementById('lightboxImage');
+document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', e => { if (e.target === lightbox) closeLightbox(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+function openLightbox(src, alt) {
+  lightboxImage.src = src;
+  lightboxImage.alt = alt || '';
+  lightbox.classList.add('open');
+}
+function closeLightbox() {
+  lightbox.classList.remove('open');
+}
+
+/* ==========================================
+   LOGO GALLERY — injects tiles + wires up filters
+   Update `logos` below to match your real file names/categories.
+   ========================================== */
+(function logoGallery() {
+  const grid = document.getElementById('logoGrid');
+  if (!grid) return;
+
+  const logos = [
+    { file: 'logo-1.png', category: 'wordmark', label: 'Drinkk wordmark' },
+    { file: 'logo-2.png', category: 'symbol',   label: 'North Kingdom symbol' },
+    { file: 'logo-3.png', category: 'emblem',   label: 'East Kingdom emblem' },
+    { file: 'logo-4.png', category: 'wordmark', label: 'Ayham personal mark' },
+    { file: 'logo-5.png', category: 'symbol',   label: '2D character icon' },
+    { file: 'logo-6.png', category: 'emblem',   label: 'West Kingdom emblem' },
+    { file: 'logo-7.png', category: 'wordmark', label: 'South Kingdom wordmark' },
+    { file: 'logo-8.png', category: 'symbol',   label: 'War of Knowledge symbol' }
+  ];
+
+  logos.forEach(item => {
+    const tile = document.createElement('div');
+    tile.className = 'logo-tile';
+    tile.dataset.category = item.category;
+    tile.setAttribute('data-aos', 'fade-up');
+
+    const img = document.createElement('img');
+    img.src = `images/logos/${item.file}`;
+    img.alt = item.label;
+    attachImageFallback(img, '🖼️');
+
+    tile.appendChild(img);
+    tile.addEventListener('click', () => openLightbox(img.src, item.label));
+    grid.appendChild(tile);
   });
 
-  hamburger.addEventListener('click', () => {
-    navMenu.classList.toggle('active');
-  });
+  const buttons = document.querySelectorAll('.filter-btn');
+  const tiles = () => document.querySelectorAll('.logo-tile');
 
-  navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-      navMenu.classList.remove('active');
-    });
-  });
-
-  /* ==========================================================================
-     4. DARK / LIGHT MODE TOGGLE
-     ========================================================================== */
-  const themeToggle = document.getElementById('themeToggle');
-  const html = document.documentElement;
-
-  // Check saved theme
-  const savedTheme = localStorage.getItem('theme') || 'dark';
-  html.setAttribute('data-theme', savedTheme);
-
-  themeToggle.addEventListener('click', () => {
-    const currentTheme = html.getAttribute('data-theme');
-    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    
-    html.setAttribute('data-theme', newTheme);
-    localStorage.setItem('theme', newTheme);
-  });
-
-  /* ==========================================================================
-     5. GALLERY CATEGORY FILTER
-     ========================================================================== */
-  const filterBtns = document.querySelectorAll('.filter-btn');
-  const galleryItems = document.querySelectorAll('.gallery-item');
-
-  filterBtns.forEach(btn => {
+  buttons.forEach(btn => {
     btn.addEventListener('click', () => {
-      filterBtns.forEach(b => b.classList.remove('active'));
+      buttons.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-
-      const filterValue = btn.getAttribute('data-filter');
-
-      galleryItems.forEach(item => {
-        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
-          item.style.display = 'block';
-        } else {
-          item.style.display = 'none';
-        }
+      const filter = btn.dataset.filter;
+      tiles().forEach(tile => {
+        const match = filter === 'all' || tile.dataset.category === filter;
+        tile.classList.toggle('hidden', !match);
       });
     });
   });
+})();
 
-  /* ==========================================================================
-     6. BEFORE / AFTER SLIDER
-     ========================================================================== */
-  const baSlider = document.getElementById('baSlider');
-  const baAfter = document.getElementById('baAfter');
-  const baHandle = document.getElementById('baHandle');
+/* ==========================================
+   ANIMATED STAT COUNTERS
+   Counts up once each stat scrolls into view.
+   ========================================== */
+(function statCounters() {
+  const counters = document.querySelectorAll('.stat-number');
+  if (!counters.length) return;
 
-  if (baSlider) {
-    let isDragging = false;
-
-    const moveSlider = (x) => {
-      const rect = baSlider.getBoundingClientRect();
-      let position = x - rect.left;
-      
-      if (position < 0) position = 0;
-      if (position > rect.width) position = rect.width;
-      
-      const percentage = (position / rect.width) * 100;
-      baAfter.style.width = `${percentage}%`;
-      baHandle.style.left = `${percentage}%`;
-    };
-
-    baHandle.addEventListener('mousedown', () => isDragging = true);
-    window.addEventListener('mouseup', () => isDragging = false);
-    window.addEventListener('mousemove', (e) => {
-      if (!isDragging) return;
-      moveSlider(e.clientX);
-    });
-
-    // Touch Support
-    baHandle.addEventListener('touchstart', () => isDragging = true);
-    window.addEventListener('touchend', () => isDragging = false);
-    window.addEventListener('touchmove', (e) => {
-      if (!isDragging) return;
-      moveSlider(e.touches[0].clientX);
-    });
+  function animate(el) {
+    const target = parseInt(el.dataset.count, 10) || 0;
+    if (reduceMotion) { el.textContent = target; return; }
+    const duration = 1400;
+    const start = performance.now();
+    function frame(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(eased * target);
+      if (progress < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
   }
 
-  /* ==========================================================================
-     7. ANIMATED COUNTERS (INTERSECTION OBSERVER)
-     ========================================================================== */
-  const statNumbers = document.querySelectorAll('.stat-number');
-  
-  const counterObserver = new IntersectionObserver((entries, observer) => {
+  const observer = new IntersectionObserver((entries, obs) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        const target = +entry.target.getAttribute('data-target');
-        let count = 0;
-        const speed = target / 50;
-
-        const updateCount = () => {
-          count += speed;
-          if (count < target) {
-            entry.target.innerText = Math.ceil(count);
-            setTimeout(updateCount, 30);
-          } else {
-            entry.target.innerText = target + '+';
-          }
-        };
-
-        updateCount();
-        observer.unobserve(entry.target);
+        animate(entry.target);
+        obs.unobserve(entry.target);
       }
     });
   }, { threshold: 0.5 });
 
-  statNumbers.forEach(stat => counterObserver.observe(stat));
+  counters.forEach(el => observer.observe(el));
+})();
 
-  /* ==========================================================================
-     8. FAQ ACCORDION
-     ========================================================================== */
-  const faqItems = document.querySelectorAll('.faq-item');
-
-  faqItems.forEach(item => {
+/* ==========================================
+   FAQ ACCORDION
+   ========================================== */
+(function faq() {
+  const items = document.querySelectorAll('.faq-item');
+  items.forEach(item => {
     const question = item.querySelector('.faq-question');
     const answer = item.querySelector('.faq-answer');
-
     question.addEventListener('click', () => {
-      const isOpen = item.classList.contains('active');
-
-      faqItems.forEach(i => {
-        i.classList.remove('active');
-        i.querySelector('.faq-answer').style.maxHeight = null;
+      const isOpen = item.classList.contains('open');
+      items.forEach(other => {
+        other.classList.remove('open');
+        other.querySelector('.faq-answer').style.maxHeight = null;
       });
-
       if (!isOpen) {
-        item.classList.add('active');
-        answer.style.maxHeight = answer.scrollHeight + "px";
+        item.classList.add('open');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
       }
     });
   });
+})();
 
-  /* ==========================================================================
-     9. SCROLL TO TOP BUTTON
-     ========================================================================== */
-  const scrollTopBtn = document.getElementById('scrollTopBtn');
-
+/* ==========================================
+   SCROLL TO TOP
+   ========================================== */
+(function scrollTop() {
+  const btn = document.getElementById('scrollTopBtn');
+  if (!btn) return;
   window.addEventListener('scroll', () => {
-    if (window.scrollY > 400) {
-      scrollTopBtn.classList.add('visible');
-    } else {
-      scrollTopBtn.classList.remove('visible');
-    }
+    btn.classList.toggle('visible', window.scrollY > 600);
+  }, { passive: true });
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
   });
+})();
 
-  scrollTopBtn.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-
-  /* ==========================================================================
-     10. LIGHTBOX MODAL
-     ========================================================================== */
-  const lightboxModal = document.getElementById('lightboxModal');
-  const lightboxContent = document.getElementById('lightboxContent');
-  const lightboxClose = document.getElementById('lightboxClose');
-  const viewBtns = document.querySelectorAll('.view-btn');
-
-  viewBtns.forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      const parentCard = btn.closest('.gallery-card');
-      const graphic = parentCard.querySelector('.placeholder-graphic').cloneNode(true);
-      
-      lightboxContent.innerHTML = '';
-      lightboxContent.appendChild(graphic);
-      lightboxModal.classList.add('active');
-    });
-  });
-
-  lightboxClose.addEventListener('click', () => {
-    lightboxModal.classList.remove('active');
-  });
-
-  lightboxModal.addEventListener('click', (e) => {
-    if (e.target === lightboxModal) {
-      lightboxModal.classList.remove('active');
-    }
-  });
-});
+/* ==========================================
+   FOOTER YEAR
+   ========================================== */
+(function footerYear() {
+  const el = document.getElementById('footerYear');
+  if (el) el.textContent = new Date().getFullYear();
+})();

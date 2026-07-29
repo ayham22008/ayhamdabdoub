@@ -1,262 +1,314 @@
-/**
- * PAGE 2 JAVASCRIPT - VIDEO EDITING & MOTION GRAPHICS
- * Interactivity, Particle Canvas, Controls, and Modal Events
- */
+/* =========================================================
+   Ayham Dabdoub — Video Editing & Motion Graphics Scripts
+   app5.js
+   ---------------------------------------------------------
+   Standalone script for video.html. Reuses the same proven
+   patterns as the other portfolio pages (loader, particles,
+   mouse glow, theme, nav, image fallback, counters, FAQ,
+   scroll-to-top) and adds what's specific to a video page:
+   the popup video player and the portfolio grid that opens it.
+========================================================= */
 
-document.addEventListener('DOMContentLoaded', () => {
-  // Initialize AOS (Animate on Scroll)
-  AOS.init({
-    duration: 800,
-    easing: 'ease-in-out',
-    once: true,
-    offset: 100
-  });
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ==========================================================================
-     1. PRELOADER & LOADING BAR
-     ========================================================================== */
-  const preloader = document.getElementById('preloader');
-  const loaderBar = document.getElementById('loaderBar');
-  let progress = 0;
+/* ==========================================
+   LOADING SCREEN
+   ========================================== */
+(function loader() {
+  const screen = document.getElementById('loadingScreen');
+  if (!screen) return;
+  const hide = () => screen.classList.add('loaded');
+  window.addEventListener('load', () => setTimeout(hide, 500));
+  setTimeout(hide, 2500);
+})();
 
-  const progressInterval = setInterval(() => {
-    progress += Math.floor(Math.random() * 15) + 5;
-    if (progress >= 100) {
-      progress = 100;
-      loaderBar.style.width = `${progress}%`;
-      clearInterval(progressInterval);
-      
-      setTimeout(() => {
-        preloader.classList.add('hidden');
-      }, 400);
-    } else {
-      loaderBar.style.width = `${progress}%`;
-    }
-  }, 100);
+/* ==========================================
+   AMBIENT PARTICLE BACKGROUND (green/orange)
+   ========================================== */
+(function particles() {
+  const canvas = document.createElement('canvas');
+  canvas.id = 'bgParticles';
+  document.body.prepend(canvas);
 
-  /* ==========================================================================
-     2. CUSTOM MOUSE CURSOR
-     ========================================================================== */
-  const cursorDot = document.getElementById('cursorDot');
-  const cursorGlow = document.getElementById('cursorGlow');
+  const ctx = canvas.getContext('2d');
+  let width, height, dots, rafId;
+  const COLORS = ['rgba(34,197,94,', 'rgba(255,122,61,'];
 
-  window.addEventListener('mousemove', (e) => {
-    const { clientX: x, clientY: y } = e;
-    
-    cursorDot.style.left = `${x}px`;
-    cursorDot.style.top = `${y}px`;
-    
-    cursorGlow.animate({
-      left: `${x}px`,
-      top: `${y}px`
-    }, { duration: 500, fill: "forwards" });
-  });
-
-  /* ==========================================================================
-     3. BACKGROUND PARTICLES GENERATOR
-     ========================================================================== */
-  const particlesContainer = document.getElementById('particles-js');
-  if (particlesContainer) {
-    const particleCount = 35;
-    for (let i = 0; i < particleCount; i++) {
-      const particle = document.createElement('div');
-      particle.className = 'bg-particle';
-      
-      // Randomize particle CSS properties
-      const size = Math.random() * 4 + 1;
-      const posX = Math.random() * 100;
-      const posY = Math.random() * 100;
-      const opacity = Math.random() * 0.5 + 0.1;
-      const duration = Math.random() * 10 + 10;
-
-      particle.style.cssText = `
-        position: absolute;
-        width: ${size}px;
-        height: ${size}px;
-        background: #22C55E;
-        border-radius: 50%;
-        top: ${posY}%;
-        left: ${posX}%;
-        opacity: ${opacity};
-        box-shadow: 0 0 10px #22C55E;
-        animation: floatParticle ${duration}s ease-in-out infinite alternate;
-      `;
-      particlesContainer.appendChild(particle);
-    }
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  }
+  function createDots() {
+    const count = Math.min(70, Math.floor((width * height) / 22000));
+    dots = Array.from({ length: count }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 1.6 + 0.6,
+      vx: (Math.random() - 0.5) * 0.12,
+      vy: (Math.random() - 0.5) * 0.12,
+      alpha: Math.random() * 0.4 + 0.12,
+      color: COLORS[Math.floor(Math.random() * COLORS.length)]
+    }));
+  }
+  function tick() {
+    ctx.clearRect(0, 0, width, height);
+    dots.forEach(d => {
+      d.x += d.vx; d.y += d.vy;
+      if (d.x < 0) d.x = width; if (d.x > width) d.x = 0;
+      if (d.y < 0) d.y = height; if (d.y > height) d.y = 0;
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fillStyle = d.color + d.alpha + ')';
+      ctx.fill();
+    });
+    rafId = requestAnimationFrame(tick);
   }
 
-  // Inject Particle Keyframe CSS
-  const styleSheet = document.createElement('style');
-  styleSheet.type = 'text/css';
-  styleSheet.innerText = `
-    @keyframes floatParticle {
-      0% { transform: translateY(0) translateX(0); }
-      100% { transform: translateY(-40px) translateX(20px); }
-    }
-  `;
-  document.head.appendChild(styleSheet);
+  resize();
+  createDots();
+  window.addEventListener('resize', () => { resize(); createDots(); });
 
-  /* ==========================================================================
-     4. STICKY NAVBAR & MOBILE MENU
-     ========================================================================== */
-  const navbar = document.getElementById('navbar');
-  const hamburger = document.getElementById('hamburger');
-  const navMenu = document.getElementById('navMenu');
+  if (reduceMotion) { tick(); cancelAnimationFrame(rafId); return; }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) cancelAnimationFrame(rafId); else tick();
+  });
+  tick();
+})();
+
+/* ==========================================
+   MOUSE-FOLLOW GLOW
+   ========================================== */
+(function mouseGlow() {
+  const glow = document.getElementById('mouseGlow');
+  if (!glow || reduceMotion) return;
+  window.addEventListener('mousemove', e => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top = e.clientY + 'px';
+    glow.classList.add('active');
+  });
+  window.addEventListener('mouseleave', () => glow.classList.remove('active'));
+})();
+
+/* ==========================================
+   THEME TOGGLE
+   ========================================== */
+(function theme() {
+  const btn = document.getElementById('theme-btn');
+  if (!btn) return;
+  const saved = localStorage.getItem('ayham-theme');
+  if (saved === 'light') {
+    document.documentElement.setAttribute('data-theme', 'light');
+    btn.textContent = '☀️';
+  }
+  btn.addEventListener('click', () => {
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    if (isLight) {
+      document.documentElement.removeAttribute('data-theme');
+      btn.textContent = '🌙';
+      localStorage.setItem('ayham-theme', 'dark');
+    } else {
+      document.documentElement.setAttribute('data-theme', 'light');
+      btn.textContent = '☀️';
+      localStorage.setItem('ayham-theme', 'light');
+    }
+  });
+})();
+
+/* ==========================================
+   MOBILE NAV
+   ========================================== */
+(function nav() {
+  const burger = document.getElementById('nav-burger');
+  const links = document.querySelectorAll('#nav-links a');
+  if (!burger) return;
+  burger.addEventListener('click', () => {
+    document.body.classList.toggle('nav-open');
+  });
+  links.forEach(a => {
+    a.addEventListener('click', () => {
+      document.body.classList.remove('nav-open');
+    });
+  });
+})();
+
+/* ==========================================
+   ACTIVE-SECTION NAV HIGHLIGHT
+   ========================================== */
+(function activeNav() {
   const navLinks = document.querySelectorAll('.nav-link');
+  if (!navLinks.length) return;
+  const sections = Array.from(navLinks)
+    .map(link => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      navLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+      });
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  sections.forEach(sec => observer.observe(sec));
+})();
 
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-      navbar.classList.add('scrolled');
-    } else {
-      navbar.classList.remove('scrolled');
+/* ==========================================
+   IMAGE FALLBACK
+   ========================================== */
+function attachImageFallback(img, emoji, extraClass) {
+  img.addEventListener('error', () => {
+    const fallback = document.createElement('div');
+    fallback.className = extraClass || 'fallback';
+    fallback.textContent = emoji || '🖼️';
+    img.replaceWith(fallback);
+  }, { once: true });
+}
+document.querySelectorAll('img[data-fallback]').forEach(img => {
+  attachImageFallback(img, img.dataset.fallback, 'img-fallback-emoji');
+});
+
+/* ==========================================
+   VIDEO POPUP PLAYER
+   Shared modal used by both the hero "Watch Showreel" button
+   and every card in the portfolio grid.
+   ========================================== */
+const videoModal = document.getElementById('videoModal');
+const videoModalPlayer = document.getElementById('videoModalPlayer');
+document.getElementById('videoModalClose').addEventListener('click', closeVideoModal);
+videoModal.addEventListener('click', e => { if (e.target === videoModal) closeVideoModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeVideoModal(); });
+
+function openVideoModal(src) {
+  videoModalPlayer.src = src;
+  videoModal.classList.add('open');
+  videoModalPlayer.play().catch(() => {});
+}
+function closeVideoModal() {
+  videoModal.classList.remove('open');
+  videoModalPlayer.pause();
+  videoModalPlayer.src = '';
+}
+
+/* Hero showreel button */
+(function heroPlay() {
+  const btn = document.getElementById('heroPlayBtn');
+  if (!btn) return;
+  /* 🔴 SHOWREEL PATH */
+  btn.addEventListener('click', () => openVideoModal('images/videos/showreel.mp4'));
+})();
+
+/* ==========================================
+   VIDEO PORTFOLIO GRID
+   Injects cards from images/videos/*.mp4 with a poster
+   thumbnail — update `videos` below with your real project list.
+   ========================================== */
+(function videoGrid() {
+  const grid = document.getElementById('videoGrid');
+  if (!grid) return;
+
+  const videos = [
+    { file: 'project-1.mp4', poster: 'project-1.jpg', title: 'Commercial Ad — Drinkk Launch' },
+    { file: 'project-2.mp4', poster: 'project-2.jpg', title: 'YouTube Edit — Travel Vlog' },
+    { file: 'project-3.mp4', poster: 'project-3.jpg', title: 'Motion Graphics — Brand Intro' },
+    { file: 'project-4.mp4', poster: 'project-4.jpg', title: 'Short Film — Color Grade' },
+    { file: 'project-5.mp4', poster: 'project-5.jpg', title: 'Social Media Ad' },
+    { file: 'project-6.mp4', poster: 'project-6.jpg', title: 'Documentary Excerpt' }
+  ];
+
+  videos.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'video-card';
+    card.setAttribute('data-aos', 'fade-up');
+
+    const img = document.createElement('img');
+    img.src = `images/videos/${item.poster}`;
+    img.alt = item.title;
+    attachImageFallback(img, '🎬');
+
+    const play = document.createElement('div');
+    play.className = 'video-card-play';
+    play.innerHTML = '<i class="fa-solid fa-play"></i>';
+
+    const title = document.createElement('div');
+    title.className = 'video-card-title';
+    title.textContent = item.title;
+
+    card.append(img, play, title);
+    card.addEventListener('click', () => openVideoModal(`images/videos/${item.file}`));
+    grid.appendChild(card);
+  });
+})();
+
+/* ==========================================
+   ANIMATED STAT COUNTERS
+   ========================================== */
+(function statCounters() {
+  const counters = document.querySelectorAll('.stat-number');
+  if (!counters.length) return;
+  function animate(el) {
+    const target = parseInt(el.dataset.count, 10) || 0;
+    if (reduceMotion) { el.textContent = target; return; }
+    const duration = 1400;
+    const start = performance.now();
+    function frame(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(eased * target);
+      if (progress < 1) requestAnimationFrame(frame);
     }
-    
-    // Active Link Scroll Spy
-    let current = '';
-    const sections = document.querySelectorAll('section');
-    sections.forEach(section => {
-      const sectionTop = section.offsetTop;
-      if (pageYOffset >= (sectionTop - 150)) {
-        current = section.getAttribute('id');
-      }
-    });
-
-    navLinks.forEach(link => {
-      link.classList.remove('active');
-      if (link.getAttribute('href') === `#${current}`) {
-        link.classList.add('active');
-      }
-    });
-  });
-
-  hamburger.addEventListener('click', () => {
-    navMenu.classList.toggle('active');
-  });
-
-  navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-      navMenu.classList.remove('active');
-    });
-  });
-
-  /* ==========================================================================
-     5. DARK / LIGHT MODE TOGGLE
-     ========================================================================== */
-  const themeToggle = document.getElementById('themeToggle');
-  const html = document.documentElement;
-
-  const savedTheme = localStorage.getItem('theme') || 'dark';
-  html.setAttribute('data-theme', savedTheme);
-
-  themeToggle.addEventListener('click', () => {
-    const currentTheme = html.getAttribute('data-theme');
-    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    
-    html.setAttribute('data-theme', newTheme);
-    localStorage.setItem('theme', newTheme);
-  });
-
-  /* ==========================================================================
-     6. VIDEO POPUP PLAYER MODAL
-     ========================================================================== */
-  const videoModal = document.getElementById('videoModal');
-  const modalOverlay = document.getElementById('modalOverlay');
-  const modalClose = document.getElementById('modalClose');
-  const videoModalTitle = document.getElementById('videoModalTitle');
-  const heroPlayBtn = document.getElementById('heroPlayBtn');
-  const playBtns = document.querySelectorAll('.play-overlay-btn');
-
-  const openModal = (title) => {
-    if (videoModalTitle) videoModalTitle.innerText = `Playing: ${title}`;
-    videoModal.classList.add('active');
-  };
-
-  const closeModal = () => {
-    videoModal.classList.remove('active');
-  };
-
-  if (heroPlayBtn) {
-    heroPlayBtn.addEventListener('click', () => openModal("2026 Showreel Cut"));
+    requestAnimationFrame(frame);
   }
-
-  playBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      const cardTitle = btn.closest('.video-card').querySelector('h3').innerText;
-      openModal(cardTitle);
-    });
-  });
-
-  if (modalClose) modalClose.addEventListener('click', closeModal);
-  if (modalOverlay) modalOverlay.addEventListener('click', closeModal);
-
-  /* ==========================================================================
-     7. ANIMATED COUNTERS (INTERSECTION OBSERVER)
-     ========================================================================== */
-  const statNumbers = document.querySelectorAll('.stat-number');
-  
-  const counterObserver = new IntersectionObserver((entries, observer) => {
+  const observer = new IntersectionObserver((entries, obs) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
-        const target = +entry.target.getAttribute('data-target');
-        let count = 0;
-        const speed = target / 50;
-
-        const updateCount = () => {
-          count += speed;
-          if (count < target) {
-            entry.target.innerText = Math.ceil(count);
-            setTimeout(updateCount, 30);
-          } else {
-            entry.target.innerText = target + '+';
-          }
-        };
-
-        updateCount();
-        observer.unobserve(entry.target);
+        animate(entry.target);
+        obs.unobserve(entry.target);
       }
     });
   }, { threshold: 0.5 });
+  counters.forEach(el => observer.observe(el));
+})();
 
-  statNumbers.forEach(stat => counterObserver.observe(stat));
-
-  /* ==========================================================================
-     8. FAQ ACCORDION
-     ========================================================================== */
-  const faqItems = document.querySelectorAll('.faq-item');
-
-  faqItems.forEach(item => {
+/* ==========================================
+   FAQ ACCORDION
+   ========================================== */
+(function faq() {
+  const items = document.querySelectorAll('.faq-item');
+  items.forEach(item => {
     const question = item.querySelector('.faq-question');
     const answer = item.querySelector('.faq-answer');
-
     question.addEventListener('click', () => {
-      const isOpen = item.classList.contains('active');
-
-      faqItems.forEach(i => {
-        i.classList.remove('active');
-        i.querySelector('.faq-answer').style.maxHeight = null;
+      const isOpen = item.classList.contains('open');
+      items.forEach(other => {
+        other.classList.remove('open');
+        other.querySelector('.faq-answer').style.maxHeight = null;
       });
-
       if (!isOpen) {
-        item.classList.add('active');
-        answer.style.maxHeight = answer.scrollHeight + "px";
+        item.classList.add('open');
+        answer.style.maxHeight = answer.scrollHeight + 'px';
       }
     });
   });
+})();
 
-  /* ==========================================================================
-     9. SCROLL TO TOP BUTTON
-     ========================================================================== */
-  const scrollTopBtn = document.getElementById('scrollTopBtn');
-
+/* ==========================================
+   SCROLL TO TOP
+   ========================================== */
+(function scrollTop() {
+  const btn = document.getElementById('scrollTopBtn');
+  if (!btn) return;
   window.addEventListener('scroll', () => {
-    if (window.scrollY > 400) {
-      scrollTopBtn.classList.add('visible');
-    } else {
-      scrollTopBtn.classList.remove('visible');
-    }
+    btn.classList.toggle('visible', window.scrollY > 600);
+  }, { passive: true });
+  btn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
   });
+})();
 
-  scrollTopBtn.addEventListener('click', () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-});
+/* ==========================================
+   FOOTER YEAR
+   ========================================== */
+(function footerYear() {
+  const el = document.getElementById('footerYear');
+  if (el) el.textContent = new Date().getFullYear();
+})();

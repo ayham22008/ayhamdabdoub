@@ -1,467 +1,347 @@
+<!--
+=============================================================
+  AYHAM DABDOUB — SCRIPT WRITING & STORYTELLING
+  story.html
+  ---------------------------------------------------------
+  Same design system as the rest of the portfolio, themed
+  Luxury Gold (#FACC15 / #EAB308) on a dark cinematic
+  background. Went with gold over the deep-blue option since
+  logo.html already owns blue as its signature color — gold
+  also reads more "manuscript/typewriter ink" for a writing
+  page, paired here with a starfield for the cinematic feel.
+  Styled by style6.css, behavior driven by app6.js.
+  Sections: Hero (animated book + typing effect) → Philosophy
+  → Specialties → Creative Process → Story Structure →
+  Featured Scripts → Character/World/Dialogue → Story Gallery
+  → Writing Tips → Stats → Testimonials → Contact → Footer.
+=============================================================
+-->
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="3D Art, Real-Time Game Development & Visual Effects Portfolio - High-end CGI, Unity engine interactive experiences, and character animation.">
-  <title>3D Artist & Game Developer | Interactive CGI Studio</title>
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
-  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-  
-  <link rel="stylesheet" href="style6.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Script writing & storytelling portfolio of Ayham Nidal Dabdoub.">
+<title>Script Writing &amp; Storytelling | Ayham Dabdoub</title>
+<link rel="icon" href="images/profile.png" type="image/png">
+<link rel="stylesheet" href="style6.css">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
 
-  <div id="preloader" class="preloader">
-    <div class="loader-content">
-      <div class="loader-logo">
-        <svg class="loader-svg" viewBox="0 0 100 100">
-          <polygon points="50,10 90,30 90,70 50,90 10,70 10,30" class="cube-outline"></polygon>
-          <polyline points="50,10 50,50 90,30" class="cube-inner"></polyline>
-          <polyline points="50,50 10,30" class="cube-inner"></polyline>
-          <polyline points="50,50 50,90" class="cube-inner"></polyline>
-        </svg>
-      </div>
-      <div class="loader-progress"><div class="loader-bar" id="loaderBar"></div></div>
-      <p class="loader-text">Compiling Shader Shaders & 3D Assets...</p>
+<!-- ================= LOADING SCREEN ================= -->
+<div class="loading-screen" id="loadingScreen">
+    <div class="loader-mark"><i class="fa-solid fa-feather-pointed"></i></div>
+    <div class="loader-bar"><span></span></div>
+</div>
+
+<!-- ================= MOUSE-FOLLOW GLOW ================= -->
+<div class="mouse-glow" id="mouseGlow" aria-hidden="true"></div>
+
+<!-- ================= NAVBAR ================= -->
+<header>
+<nav>
+<h2 class="logo">STORY<span>.</span></h2>
+<div class="nav-actions">
+<button id="theme-btn" type="button" aria-label="Toggle theme">🌙</button>
+<button id="nav-burger" type="button" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+<ul id="nav-links">
+<li><a href="index.html">Portfolio</a></li>
+<li><a href="#home" class="nav-link">Home</a></li>
+<li><a href="#specialties" class="nav-link">Specialties</a></li>
+<li><a href="#process" class="nav-link">Process</a></li>
+<li><a href="#scripts" class="nav-link">Scripts</a></li>
+<li><a href="#gallery" class="nav-link">Gallery</a></li>
+<li><a href="#contact" class="nav-link">Contact</a></li>
+</ul>
+</div>
+</nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero-story" id="home">
+    <div class="hero-book" aria-hidden="true">
+        <i class="fa-solid fa-book-open"></i>
+        <span class="page page-1"></span>
+        <span class="page page-2"></span>
+        <span class="page page-3"></span>
     </div>
-  </div>
-
-  <div class="cursor-dot" id="cursorDot"></div>
-  <div class="cursor-glow" id="cursorGlow"></div>
-
-  <div id="particles-js" class="particles-bg"></div>
-
-  <header class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="#" class="nav-logo">
-        <span class="logo-mark"><i class="fa-solid fa-cube"></i></span>
-        <span class="logo-text">AURA<span class="highlight">3D</span></span>
-      </a>
-      
-      <nav class="nav-menu" id="navMenu">
-        <a href="#hero" class="nav-link active">Home</a>
-        <a href="#capabilities" class="nav-link">Capabilities</a>
-        <a href="#pipeline" class="nav-link">Pipeline</a>
-        <a href="#tools" class="nav-link">Tools</a>
-        <a href="#projects" class="nav-link">3D Showcase</a>
-        <a href="#metrics" class="nav-link">Stats</a>
-        <a href="#contact" class="nav-link">Contact</a>
-      </nav>
-
-      <div class="nav-actions">
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light mode">
-          <i class="fa-solid fa-moon moon-icon"></i>
-          <i class="fa-solid fa-sun sun-icon"></i>
-        </button>
-        <a href="#contact" class="btn btn-primary nav-cta">Launch Project</a>
-        <button class="hamburger" id="hamburger" aria-label="Open menu">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
+    <span class="eyebrow" data-aos="fade-up">Script Writer &amp; Narrative Designer</span>
+    <h1 data-aos="fade-up" data-aos-delay="80">Every Project Starts With <span>A Story</span></h1>
+    <p class="typing-line" id="typingLine" data-aos="fade-up" data-aos-delay="160"></p>
+    <p class="hero-sub" data-aos="fade-up" data-aos-delay="240">
+        I'm Ayham Nidal Dabdoub — I write the scripts, character bios, and worldbuilding
+        that give games, films, and ads something worth remembering.
+    </p>
+    <div class="buttons" data-aos="fade-up" data-aos-delay="320">
+        <a href="#scripts" class="btn-primary"><i class="fa-solid fa-scroll"></i> Read Featured Scripts</a>
+        <a href="#contact" class="btn-outline"><i class="fa-solid fa-envelope"></i> Commission a Script</a>
     </div>
-  </header>
+</section>
 
-  <section id="hero" class="hero-section">
-    <div class="hero-bg-shapes">
-      <div class="shape shape-1"></div>
-      <div class="shape shape-2"></div>
-      <div class="grid-overlay"></div>
+<!-- ================= STORYTELLING PHILOSOPHY ================= -->
+<section class="philosophy" id="philosophy">
+    <div class="section-title" data-aos="fade-up">
+        <h1>Storytelling <span>Philosophy</span></h1>
+        <p>What I believe every script needs before a single line of dialogue is written.</p>
     </div>
-    
-    <div class="container hero-container">
-      <div class="hero-content" data-aos="fade-right" data-aos-duration="1000">
-        <div class="hero-badge">
-          <span class="badge-dot"></span> Real-Time 3D & Interactive Game Development
+    <div class="philosophy-grid">
+        <div class="philosophy-card" data-aos="fade-up">
+            <i class="fa-solid fa-heart"></i>
+            <h3>Story First, Format Second</h3>
+            <p>A game script, a short film, and an ad all still need the same thing underneath: a reason for the audience to care.</p>
         </div>
-        <h1 class="hero-title">Architecting <span class="gradient-text">Virtual Realms</span> & CGI.</h1>
-        <p class="hero-subtitle">Bringing imaginary worlds to life with high-poly environment art, character modeling, physics-driven Unity engine mechanics, and real-time lighting pipelines.</p>
-        
-        <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary btn-glow">
-            <span>Explore Showcase</span>
-            <i class="fa-solid fa-vr-cardboard"></i>
-          </a>
-          <a href="#pipeline" class="btn btn-secondary">
-            <span>Technical Pipeline</span>
-          </a>
+        <div class="philosophy-card" data-aos="fade-up" data-aos-delay="100">
+            <i class="fa-solid fa-people-arrows"></i>
+            <h3>Character Drives Plot</h3>
+            <p>Events happen because characters want something and can't easily get it — not because the outline demands a twist.</p>
         </div>
+        <div class="philosophy-card" data-aos="fade-up" data-aos-delay="200">
+            <i class="fa-solid fa-pen-fancy"></i>
+            <h3>Clarity Over Cleverness</h3>
+            <p>A line that's easy to say out loud beats a clever line that isn't. Scripts are written to be performed, not just read.</p>
+        </div>
+    </div>
+</section>
 
-        <div class="hero-trust">
-          <p>Targeted for Next-Gen Consoles, Mobile Engines & VR Platforms</p>
-          <div class="trust-icons">
-            <i class="fa-brands fa-unity"></i>
+<!-- ================= WRITING SPECIALTIES ================= -->
+<section class="specialties" id="specialties">
+    <div class="section-title" data-aos="fade-up">
+        <h1>Writing <span>Specialties</span></h1>
+    </div>
+    <div class="specialties-grid">
+        <div class="specialty-card" data-aos="fade-up" data-aos-delay="0">
             <i class="fa-solid fa-gamepad"></i>
-            <i class="fa-solid fa-cube"></i>
-            <i class="fa-solid fa-vr-cardboard"></i>
-          </div>
+            <h3>Game Scripts</h3>
+            <p>Dialogue trees, lore, and quest narration for interactive stories.</p>
         </div>
-      </div>
+        <div class="specialty-card" data-aos="fade-up" data-aos-delay="60">
+            <i class="fa-solid fa-film"></i>
+            <h3>Short Films</h3>
+            <p>Tight, structured screenplays built around a single clear idea.</p>
+        </div>
+        <div class="specialty-card" data-aos="fade-up" data-aos-delay="120">
+            <i class="fa-solid fa-bullhorn"></i>
+            <h3>Advertisements</h3>
+            <p>Scripts that sell an idea in 15–60 seconds without feeling like a sales pitch.</p>
+        </div>
+        <div class="specialty-card" data-aos="fade-up" data-aos-delay="180">
+            <i class="fa-solid fa-video"></i>
+            <h3>Documentaries</h3>
+            <p>Narration scripts that organize real events into a story worth following.</p>
+        </div>
+        <div class="specialty-card" data-aos="fade-up" data-aos-delay="240">
+            <i class="fa-solid fa-chalkboard-user"></i>
+            <h3>Educational Scripts</h3>
+            <p>Explainer scripts that teach a concept without losing the audience's attention.</p>
+        </div>
+    </div>
+</section>
 
-      <div class="hero-visual" data-aos="fade-left" data-aos-duration="1000">
-        <div class="interactive-3d-card glass-panel gradient-border">
-          <div class="card-glow"></div>
-          <div class="viewport-3d-wrapper">
-            <div class="viewport-placeholder">
-              <div class="wireframe-cube">
-                <div class="cube-face front"></div>
-                <div class="cube-face back"></div>
-                <div class="cube-face right"></div>
-                <div class="cube-face left"></div>
-                <div class="cube-face top"></div>
-                <div class="cube-face bottom"></div>
-              </div>
-              <p class="render-engine-tag">PBR Realtime Renderer Active</p>
+<!-- ================= CREATIVE PROCESS ================= -->
+<section class="process" id="process">
+    <div class="section-title" data-aos="fade-up">
+        <h1>Creative <span>Process</span></h1>
+    </div>
+    <div class="process-track">
+        <div class="process-step" data-aos="fade-up" data-aos-delay="0"><span class="step-num">01</span><h3>Idea</h3><p>The single sentence the whole script has to serve.</p></div>
+        <div class="process-step" data-aos="fade-up" data-aos-delay="60"><span class="step-num">02</span><h3>Research</h3><p>Understanding the subject, audience, and tone before writing a line.</p></div>
+        <div class="process-step" data-aos="fade-up" data-aos-delay="120"><span class="step-num">03</span><h3>Outline</h3><p>Structuring beats and turning points before dialogue exists.</p></div>
+        <div class="process-step" data-aos="fade-up" data-aos-delay="180"><span class="step-num">04</span><h3>Draft</h3><p>Writing the full script fast, without editing while writing.</p></div>
+        <div class="process-step" data-aos="fade-up" data-aos-delay="240"><span class="step-num">05</span><h3>Revision</h3><p>Cutting anything that doesn't earn its place in the story.</p></div>
+        <div class="process-step" data-aos="fade-up" data-aos-delay="300"><span class="step-num">06</span><h3>Final Script</h3><p>Formatted, proofed, and ready for production.</p></div>
+    </div>
+</section>
+
+<!-- ================= STORY STRUCTURE ================= -->
+<section class="structure" id="structure">
+    <div class="section-title" data-aos="fade-up">
+        <h1>Story <span>Structure</span></h1>
+        <p>The four-beat arc behind almost every script I write.</p>
+    </div>
+    <div class="structure-arc" data-aos="zoom-in">
+        <div class="arc-point" data-aos="fade-up"><span>Beginning</span></div>
+        <div class="arc-point" data-aos="fade-up" data-aos-delay="80"><span>Conflict</span></div>
+        <div class="arc-point" data-aos="fade-up" data-aos-delay="160"><span>Climax</span></div>
+        <div class="arc-point" data-aos="fade-up" data-aos-delay="240"><span>Ending</span></div>
+    </div>
+</section>
+
+<!-- ================= FEATURED SCRIPTS ================= -->
+<section class="featured-scripts" id="scripts">
+    <div class="section-title" data-aos="fade-up">
+        <h1>Featured <span>Scripts</span></h1>
+        <p>Click a card to expand the logline.</p>
+    </div>
+    <div class="scripts-grid">
+        <div class="script-card" data-aos="fade-up">
+            <div class="script-card-front">
+                <i class="fa-solid fa-scroll"></i>
+                <h3>War of Knowledge</h3>
+                <span class="script-tag">Game Script</span>
             </div>
-            <button class="inspect-btn-pulse" id="heroInspectBtn" aria-label="Inspect Model">
-              <i class="fa-solid fa-expand"></i>
-            </button>
-          </div>
-          <div class="viewport-meta">
-            <span class="meta-tag">60.2k Polygons | 4K PBR Textures</span>
-            <span class="meta-title">Mecha Sentinel Character Rig</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="capabilities" class="section services-section dark-bg">
-    <div class="container">
-      <div class="section-header text-center" data-aos="fade-up">
-        <span class="section-tag">3D Engineering</span>
-        <h2 class="section-title">Core Development Capabilities</h2>
-        <p class="section-desc">From initial high-poly sculpting to fully optimized real-time game assets and physics systems.</p>
-      </div>
-
-      <div class="grid grid-3">
-        <div class="service-card glass-panel gradient-border" data-aos="zoom-in" data-aos-delay="100">
-          <div class="service-number">01</div>
-          <i class="fa-solid fa-cube service-icon"></i>
-          <h3>3D Environment & Asset Modeling</h3>
-          <p>Architectural design, hard-surface props, organic terrains, and modular game level environments.</p>
-          <ul class="service-list">
-            <li><i class="fa-solid fa-check"></i> Modular Level Building</li>
-            <li><i class="fa-solid fa-check"></i> High-to-Low Poly Baking</li>
-            <li><i class="fa-solid fa-check"></i> Optimized LOD Generation</li>
-          </ul>
-        </div>
-
-        <div class="service-card glass-panel gradient-border" data-aos="zoom-in" data-aos-delay="200">
-          <div class="service-number">02</div>
-          <i class="fa-solid fa-gamepad service-icon"></i>
-          <h3>Unity Engine Game Development</h3>
-          <p>Gameplay logic, mechanics scripting, AI behavior, collision dynamics, and interactive UI frameworks.</p>
-          <ul class="service-list">
-            <li><i class="fa-solid fa-check"></i> C# Modular Architecture</li>
-            <li><i class="fa-solid fa-check"></i> Physics & Particle Systems</li>
-            <li><i class="fa-solid fa-check"></i> Cross-Platform Optimization</li>
-          </ul>
-        </div>
-
-        <div class="service-card glass-panel gradient-border" data-aos="zoom-in" data-aos-delay="300">
-          <div class="service-number">03</div>
-          <i class="fa-solid fa-user-ninja service-icon"></i>
-          <h3>Character Sculpting & Rigging</h3>
-          <p>Stylized & photorealistic character modeling with full skeleton rigging and blendshape facial controls.</p>
-          <ul class="service-list">
-            <li><i class="fa-solid fa-check"></i> ZBrush Organic Sculpting</li>
-            <li><i class="fa-solid fa-check"></i> Weight Painting & IK Rigs</li>
-            <li><i class="fa-solid fa-check"></i> Keyframe & Mocap Cleanups</li>
-          </ul>
-        </div>
-
-        <div class="service-card glass-panel gradient-border" data-aos="zoom-in" data-aos-delay="100">
-          <div class="service-number">04</div>
-          <i class="fa-solid fa-palette service-icon"></i>
-          <h3>PBR Texturing & Shading</h3>
-          <p>Substance Painter material creation with metallic, roughness, normal, and emissive texture maps.</p>
-          <ul class="service-list">
-            <li><i class="fa-solid fa-check"></i> 4K Photorealistic Materials</li>
-            <li><i class="fa-solid fa-check"></i> Custom Shader Graph Logic</li>
-            <li><i class="fa-solid fa-check"></i> Non-Destructive UV Unwrapping</li>
-          </ul>
-        </div>
-
-        <div class="service-card glass-panel gradient-border" data-aos="zoom-in" data-aos-delay="200">
-          <div class="service-number">05</div>
-          <i class="fa-solid fa-sun service-icon"></i>
-          <h3>Real-Time Lighting & VFX</h3>
-          <p>Dynamic volumetric lighting, baked lightmaps, global illumination, and custom HLSL visual effects.</p>
-          <ul class="service-list">
-            <li><i class="fa-solid fa-check"></i> Volumetric Fog & Bloom</li>
-            <li><i class="fa-solid fa-check"></i> Raytracing Implementation</li>
-            <li><i class="fa-solid fa-check"></i> Post-Processing Stacks</li>
-          </ul>
-        </div>
-
-        <div class="service-card glass-panel gradient-border" data-aos="zoom-in" data-aos-delay="300">
-          <div class="service-number">06</div>
-          <i class="fa-solid fa-vr-cardboard service-icon"></i>
-          <h3>VR & AR Immersive Experiences</h3>
-          <p>Spatial 3D interactivity, head-mounted display setups, gesture tracking, and augmented reality assets.</p>
-          <ul class="service-list">
-            <li><i class="fa-solid fa-check"></i> Meta Quest & OpenXR Ready</li>
-            <li><i class="fa-solid fa-check"></i> 90+ FPS Performance Tuning</li>
-            <li><i class="fa-solid fa-check"></i> Haptic Feedback Integration</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="pipeline" class="section pipeline-section">
-    <div class="container">
-      <div class="section-header text-center" data-aos="fade-up">
-        <span class="section-tag">Methodology</span>
-        <h2 class="section-title">The 3D Production Pipeline</h2>
-      </div>
-
-      <div class="timeline">
-        <div class="timeline-item" data-aos="fade-right">
-          <div class="timeline-dot">1</div>
-          <div class="timeline-content glass-card">
-            <span class="step-badge">Stage 01</span>
-            <h3>Concept & Blockout</h3>
-            <p>Gathering references, defining poly budgets, and modeling greybox proxy shapes for scale and composition.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item" data-aos="fade-left">
-          <div class="timeline-dot">2</div>
-          <div class="timeline-content glass-card">
-            <span class="step-badge">Stage 02</span>
-            <h3>High/Low Sculpt & UV Prep</h3>
-            <p>Sculpting fine details in Blender/ZBrush, retopologizing for clean quad geometry, and UV unwrapping.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item" data-aos="fade-right">
-          <div class="timeline-dot">3</div>
-          <div class="timeline-content glass-card">
-            <span class="step-badge">Stage 03</span>
-            <h3>PBR Texturing & Baking</h3>
-            <p>Baking normal and ambient occlusion maps, generating PBR surface channels in Substance Painter.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item" data-aos="fade-left">
-          <div class="timeline-dot">4</div>
-          <div class="timeline-content glass-card">
-            <span class="step-badge">Stage 04</span>
-            <h3>Engine Rigging & Scripting</h3>
-            <p>Importing into Unity, setting up skeletal joint systems, custom shaders, and programming mechanics.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item" data-aos="fade-right">
-          <div class="timeline-dot">5</div>
-          <div class="timeline-content glass-card">
-            <span class="step-badge">Stage 05</span>
-            <h3>Lighting, Optimization & Polish</h3>
-            <p>Configuring light probes, optimizing draw calls, profiling frame rates, and final post-processing renders.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="tools" class="section software-section dark-bg">
-    <div class="container">
-      <div class="section-header text-center" data-aos="fade-up">
-        <span class="section-tag">Software Suite</span>
-        <h2 class="section-title">3D & Game Tech Stack</h2>
-      </div>
-
-      <div class="grid grid-5 text-center">
-        <div class="software-card glass-panel" data-aos="flip-left" data-aos-delay="100">
-          <div class="soft-icon bl"><i class="fa-solid fa-shapes"></i></div>
-          <h4>Blender</h4>
-          <span class="soft-level">Modeling & Cycles</span>
-        </div>
-
-        <div class="software-card glass-panel" data-aos="flip-left" data-aos-delay="200">
-          <div class="soft-icon un"><i class="fa-brands fa-unity"></i></div>
-          <h4>Unity Engine</h4>
-          <span class="soft-level">Game Dev & C#</span>
-        </div>
-
-        <div class="software-card glass-panel" data-aos="flip-left" data-aos-delay="300">
-          <div class="soft-icon my"><i class="fa-solid fa-vector-square"></i></div>
-          <h4>Autodesk Maya</h4>
-          <span class="soft-level">Animation & Rigging</span>
-        </div>
-
-        <div class="software-card glass-panel" data-aos="flip-left" data-aos-delay="400">
-          <div class="soft-icon max"><i class="fa-solid fa-cubes"></i></div>
-          <h4>3ds Max</h4>
-          <span class="soft-level">Hard Surface</span>
-        </div>
-
-        <div class="software-card glass-panel" data-aos="flip-left" data-aos-delay="500">
-          <div class="soft-icon sub"><i class="fa-solid fa-paint-roller"></i></div>
-          <h4>Substance</h4>
-          <span class="soft-level">PBR Texturing</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="projects" class="section portfolio-section">
-    <div class="container">
-      <div class="section-header text-center" data-aos="fade-up">
-        <span class="section-tag">3D Interactive</span>
-        <h2 class="section-title">Featured 3D & Game Projects</h2>
-      </div>
-
-      <div class="grid grid-2">
-        <div class="project-3d-card glass-panel gradient-border" data-aos="fade-right">
-          <div class="card-media">
-            <div class="media-graphic bg-p1">
-              <i class="fa-solid fa-shield-halved"></i>
+            <div class="script-card-back">
+                <p>A kingdom-conquest narrative where four rulers unite against a shadow that feeds on ignorance — full lore, dialogue trees, and quest narration.</p>
             </div>
-            <button class="inspect-overlay-btn" data-project-id="p1">
-              <i class="fa-solid fa-cube"></i> Inspect 3D Model
-            </button>
-            <span class="tech-tag">Unity / C#</span>
-          </div>
-          <div class="card-body">
-            <span class="p-category">Real-Time Strategy Game</span>
-            <h3>War of Knowledge</h3>
-            <p>Tactical territorial conquest game built in Unity, featuring modular land indexing, custom AI pathfinding, and interactive battle maps.</p>
-          </div>
         </div>
-
-        <div class="project-3d-card glass-panel gradient-border" data-aos="fade-left">
-          <div class="card-media">
-            <div class="media-graphic bg-p2">
-              <i class="fa-solid fa-robot"></i>
+        <div class="script-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="script-card-front">
+                <i class="fa-solid fa-scroll"></i>
+                <h3>The Last Signal</h3>
+                <span class="script-tag">Short Film</span>
             </div>
-            <button class="inspect-overlay-btn" data-project-id="p2">
-              <i class="fa-solid fa-cube"></i> Inspect 3D Model
-            </button>
-            <span class="tech-tag">Blender / PBR</span>
-          </div>
-          <div class="card-body">
-            <span class="p-category">Hard-Surface Character</span>
-            <h3>Cybernetic Infiltrator Rig</h3>
-            <p>High-poly mech character model sculpt with 4K procedural metallic textures and full Inverse Kinematics skeleton rig.</p>
-          </div>
-        </div>
-
-        <div class="project-3d-card glass-panel gradient-border" data-aos="fade-right">
-          <div class="card-media">
-            <div class="media-graphic bg-p3">
-              <i class="fa-solid fa-city"></i>
+            <div class="script-card-back">
+                <p>A ten-minute short about a radio operator who receives one final message before the station goes dark for good.</p>
             </div>
-            <button class="inspect-overlay-btn" data-project-id="p3">
-              <i class="fa-solid fa-cube"></i> Inspect 3D Model
-            </button>
-            <span class="tech-tag">3ds Max / Maya</span>
-          </div>
-          <div class="card-body">
-            <span class="p-category">Environment Art</span>
-            <h3>Neon Metro - Sci-Fi City</h3>
-            <p>Modular low-poly game environment complete with raytraced emissive lighting, atmospheric fog, and baked occlusion maps.</p>
-          </div>
         </div>
-
-        <div class="project-3d-card glass-panel gradient-border" data-aos="fade-left">
-          <div class="card-media">
-            <div class="media-graphic bg-p4">
-              <i class="fa-solid fa-vr-cardboard"></i>
+        <div class="script-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="script-card-front">
+                <i class="fa-solid fa-scroll"></i>
+                <h3>Drinkk Launch Spot</h3>
+                <span class="script-tag">Advertisement</span>
             </div>
-            <button class="inspect-overlay-btn" data-project-id="p4">
-              <i class="fa-solid fa-cube"></i> Inspect 3D Model
-            </button>
-            <span class="tech-tag">Unity VR / XR</span>
-          </div>
-          <div class="card-body">
-            <span class="p-category">VR Simulation</span>
-            <h3>Zero-G Spatial Simulator</h3>
-            <p>Immersive virtual reality experience with real-time zero-gravity physics, interactive hand controls, and haptic engine feedback.</p>
-          </div>
+            <div class="script-card-back">
+                <p>A 30-second commercial script built around a single visual gag, timed to land right before the product reveal.</p>
+            </div>
         </div>
-      </div>
     </div>
-  </section>
+</section>
 
-  <section id="metrics" class="section stats-section dark-bg">
-    <div class="container">
-      <div class="grid grid-4 text-center">
-        <div class="stat-card glass-card" data-aos="fade-up" data-aos-delay="100">
-          <div class="stat-number" data-target="180">0</div>
-          <div class="stat-label">3D Models Rendered</div>
-        </div>
-        <div class="stat-card glass-card" data-aos="fade-up" data-aos-delay="200">
-          <div class="stat-number" data-target="45">0</div>
-          <div class="stat-label">Unity Game Environments</div>
-        </div>
-        <div class="stat-card glass-card" data-aos="fade-up" data-aos-delay="300">
-          <div class="stat-number" data-target="99">0</div>
-          <div class="stat-label">% Optimization Score</div>
-        </div>
-        <div class="stat-card glass-card" data-aos="fade-up" data-aos-delay="400">
-          <div class="stat-number" data-target="60">0</div>
-          <div class="stat-label">Target FPS Benchmark</div>
-        </div>
-      </div>
+<!-- ================= CHARACTER / WORLD / DIALOGUE ================= -->
+<section class="craft" id="craft">
+    <div class="section-title" data-aos="fade-up">
+        <h1>Character, World &amp; <span>Dialogue</span></h1>
     </div>
-  </section>
-
-  <div class="modal-3d" id="modal3D">
-    <div class="modal-overlay" id="modalOverlay"></div>
-    <div class="modal-container glass-panel">
-      <button class="modal-close" id="modalClose">&times;</button>
-      <div class="modal-content-wrapper">
-        <div class="canvas-3d-sim font-mono">
-          <div class="sim-grid"></div>
-          <div class="sim-cube-wire">
-            <span>[REAL-TIME 3D VIEWPORT SIMULATION]</span>
-            <i class="fa-solid fa-cube viewport-icon-spin"></i>
-          </div>
+    <div class="craft-grid">
+        <div class="craft-card" data-aos="fade-up">
+            <i class="fa-solid fa-user-pen"></i>
+            <h3>Character Development</h3>
+            <p>Backstories, motivations, and flaws that make a character's choices feel inevitable, not convenient.</p>
         </div>
-        <div class="modal-info">
-          <h3 id="modal3DTitle">Interactive Model Inspector</h3>
-          <p id="modal3DDesc">Loading wireframe mesh and PBR materials...</p>
-          <div class="modal-controls-row">
-            <button class="btn btn-secondary btn-sm" id="wireframeToggle"><i class="fa-solid fa-vector-square"></i> Wireframe Mode</button>
-            <button class="btn btn-secondary btn-sm" id="lightingToggle"><i class="fa-solid fa-sun"></i> Toggle Lighting</button>
-          </div>
+        <div class="craft-card" data-aos="fade-up" data-aos-delay="100">
+            <i class="fa-solid fa-earth-americas"></i>
+            <h3>World Building</h3>
+            <p>Consistent rules, history, and geography that hold up under a player or audience's scrutiny.</p>
         </div>
-      </div>
+        <div class="craft-card" data-aos="fade-up" data-aos-delay="200">
+            <i class="fa-solid fa-comments"></i>
+            <h3>Dialogue Design</h3>
+            <p>Voices distinct enough that you could cover the character names and still know who's speaking.</p>
+        </div>
     </div>
-  </div>
+</section>
 
-  <section id="contact" class="section contact-cta-section">
-    <div class="container text-center" data-aos="zoom-in">
-      <div class="cta-box glass-panel gradient-border">
-        <span class="section-tag">Let's Build Worlds</span>
-        <h2>Ready to Build Your Next 3D Experience?</h2>
-        <p>From Unity game prototypes to production-ready 3D assets, let's create something extraordinary.</p>
-        <a href="mailto:3d@aurastudio.com" class="btn btn-primary btn-glow btn-lg">
-          <i class="fa-solid fa-paper-plane"></i> Initiate 3D Project
+<!-- ================= STORY GALLERY ================= -->
+<section class="story-gallery" id="gallery">
+    <div class="section-title" data-aos="fade-up">
+        <h1>Story <span>Gallery</span></h1>
+        <p>Scene concepts and key art from scripts in production.</p>
+    </div>
+    <div class="scene-grid" id="sceneGrid">
+        <!-- Scene cards injected by JS from images/story/scene-1.png ... scene-6.png -->
+    </div>
+</section>
+
+<!-- ================= WRITING TIPS ================= -->
+<section class="writing-tips" id="tips">
+    <div class="section-title" data-aos="fade-up">
+        <h1>Writing <span>Tips</span></h1>
+    </div>
+    <div class="tips-list" data-aos="fade-up">
+        <div class="tip-item"><i class="fa-solid fa-check"></i><p>Write the ending before the middle — you can't pace toward a destination you haven't decided on.</p></div>
+        <div class="tip-item"><i class="fa-solid fa-check"></i><p>Read dialogue out loud. If it's awkward to say, it'll be awkward to hear.</p></div>
+        <div class="tip-item"><i class="fa-solid fa-check"></i><p>Cut the first draft's first page. Stories almost always start one scene too early.</p></div>
+        <div class="tip-item"><i class="fa-solid fa-check"></i><p>Give every character something they want in the scene, even a small one — it's what makes a scene feel alive.</p></div>
+    </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq" id="faq">
+    <div class="section-title" data-aos="fade-up">
+        <h1>Frequently Asked <span>Questions</span></h1>
+    </div>
+    <div class="faq-list" data-aos="fade-up">
+        <div class="faq-item">
+            <button class="faq-question">What format do you deliver scripts in? <i class="fa-solid fa-chevron-down"></i></button>
+            <div class="faq-answer"><p>Industry-standard screenplay format (PDF + editable doc) for film/video, or a structured dialogue/lore document for game scripts.</p></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">Can you write in a specific tone or voice? <i class="fa-solid fa-chevron-down"></i></button>
+            <div class="faq-answer"><p>Yes — send reference scripts or examples of the tone you want, and the first draft will be built around matching that voice.</p></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">How many revisions are included? <i class="fa-solid fa-chevron-down"></i></button>
+            <div class="faq-answer"><p>Every script includes a set number of revision rounds after the first draft, so the story can be refined before it's considered final.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<section class="stats" id="stats">
+    <div class="stats-grid">
+        <div class="stat-card" data-aos="fade-up"><div class="stat-number" data-count="50">0</div><p>Scripts Written</p></div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="80"><div class="stat-number" data-count="15">0</div><p>Stories Created</p></div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="160"><div class="stat-number" data-count="30">0</div><p>Projects</p></div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="240"><div class="stat-number" data-count="2">0</div><p>Awards</p></div>
+    </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="testimonials" id="testimonials">
+    <div class="section-title" data-aos="fade-up">
+        <h1>What <span>Clients Say</span></h1>
+    </div>
+    <div class="testimonial-grid">
+        <div class="testimonial-card" data-aos="fade-up"><i class="fa-solid fa-quote-left"></i><p>The dialogue felt like our characters, not generic lines pasted into their mouths.</p><h4>— Indie Game Studio</h4></div>
+        <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100"><i class="fa-solid fa-quote-left"></i><p>Turned a rough concept into a script we could shoot as-is, no rewrites needed.</p><h4>— Short Film Director</h4></div>
+        <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200"><i class="fa-solid fa-quote-left"></i><p>The ad script landed the joke exactly where we wanted it to land.</p><h4>— Brand Manager</h4></div>
+    </div>
+</section>
+
+<!-- ================= CONTACT CTA ================= -->
+<section class="contact-cta" id="contact">
+    <div class="contact-cta-inner" data-aos="zoom-in">
+        <h1>Got a Story Worth <span>Telling?</span></h1>
+        <p>Let's talk about what it needs to say, and who needs to hear it.</p>
+        <a href="https://api.whatsapp.com/send/?phone=962790062346&text=Hi+Ayham%21+I%27d+like+to+talk+about+a+script+writing+project.&type=phone_number&app_absent=0" class="btn-primary">
+            <i class="fa-brands fa-whatsapp"></i> Start the Conversation
         </a>
-      </div>
     </div>
-  </section>
+</section>
 
-  <button class="scroll-top" id="scrollTopBtn" aria-label="Scroll to top">
-    <i class="fa-solid fa-arrow-up"></i>
-  </button>
-
-  <footer class="footer-section">
-    <div class="container text-center">
-      <p>&copy; 2026 Aura 3D Studio. Real-Time CGI & Interactive Game Development. All rights reserved.</p>
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <h3>STORY<span>.</span></h3>
+            <p>Script writing &amp; storytelling by Ayham Nidal Dabdoub.</p>
+        </div>
+        <div class="footer-socials">
+            <a href="tel:+962790062346"><i class="fa fa-phone" aria-hidden="true"></i></a>
+            <a href="https://www.instagram.com/ayham.dabdoub/"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.linkedin.com/in/ayham-nidal-dabdoub-54457a252/"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="index.html"><i class="fa-solid fa-house"></i></a>
+        </div>
     </div>
-  </footer>
+    <p class="footer-bottom">&copy; <span id="footerYear"></span> Ayham Nidal Dabdoub. All rights reserved.</p>
+</footer>
 
-  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-  <script src="app6.js"></script>
+<!-- ================= LIGHTBOX (shared) ================= -->
+<div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <img src="" alt="" id="lightboxImage">
+</div>
+
+<!-- ================= SCROLL TO TOP ================= -->
+<button id="scrollTopBtn" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<!-- ================= SCRIPTS ================= -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({ duration: 900, once: true, offset: 100 });
+</script>
+<script src="app6.js"></script>
+
 </body>
 </html>

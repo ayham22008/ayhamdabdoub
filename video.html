@@ -1,525 +1,332 @@
+<!--
+=============================================================
+  AYHAM DABDOUB — VIDEO EDITING & MOTION GRAPHICS
+  video.html
+  ---------------------------------------------------------
+  Same design system as the rest of the portfolio, this time
+  themed green/orange on near-black — a nod to the classic
+  "orange & teal" color-grading look used across the film and
+  post-production industry, while keeping green as the
+  requested primary.
+  Styled by style5.css, behavior driven by app5.js.
+  Sections: Hero → Services → Workflow Timeline → Software →
+  Portfolio (video cards + popup player) → Motion Graphics
+  Showcase → Stats → Testimonials → FAQ → Contact → Footer.
+=============================================================
+-->
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Video Editing, Motion Graphics & Post-Production Portfolio - High-impact visual editing, color grading, and motion design.">
-  <title>Video Editor & Motion Graphics Specialist | Creative Studio</title>
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
-  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-  
-  <link rel="stylesheet" href="style5.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Video editing & motion graphics portfolio of Ayham Nidal Dabdoub.">
+<title>Video Editing &amp; Motion Graphics | Ayham Dabdoub</title>
+<link rel="icon" href="images/profile.png" type="image/png">
+<link rel="stylesheet" href="style5.css">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
 
-  <div id="preloader" class="preloader">
-    <div class="loader-content">
-      <div class="loader-logo">
-        <svg class="loader-svg" viewBox="0 0 100 100">
-          <rect x="15" y="15" width="70" height="70" rx="10" class="rect-path"></rect>
-          <polygon points="40,30 75,50 40,70" class="play-path"></polygon>
-        </svg>
-      </div>
-      <div class="loader-progress"><div class="loader-bar" id="loaderBar"></div></div>
-      <p class="loader-text">Rendering Motion Timelines...</p>
+<!-- ================= LOADING SCREEN ================= -->
+<div class="loading-screen" id="loadingScreen">
+    <div class="loader-mark"><i class="fa-solid fa-clapperboard"></i></div>
+    <div class="loader-bar"><span></span></div>
+</div>
+
+<!-- ================= MOUSE-FOLLOW GLOW ================= -->
+<div class="mouse-glow" id="mouseGlow" aria-hidden="true"></div>
+
+<!-- ================= NAVBAR ================= -->
+<header>
+<nav>
+<h2 class="logo">CUT<span>.</span></h2>
+<div class="nav-actions">
+<button id="theme-btn" type="button" aria-label="Toggle theme">🌙</button>
+<button id="nav-burger" type="button" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+<ul id="nav-links">
+<li><a href="index.html">Portfolio</a></li>
+<li><a href="#home" class="nav-link">Home</a></li>
+<li><a href="#services" class="nav-link">Services</a></li>
+<li><a href="#workflow" class="nav-link">Workflow</a></li>
+<li><a href="#software" class="nav-link">Software</a></li>
+<li><a href="#portfolio" class="nav-link">Portfolio</a></li>
+<li><a href="#contact" class="nav-link">Contact</a></li>
+</ul>
+</div>
+</nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero-video" id="home">
+    <div class="hero-video-bg" aria-hidden="true"></div>
+    <span class="eyebrow" data-aos="fade-up">Video Editor &amp; Motion Graphics Artist</span>
+    <h1 data-aos="fade-up" data-aos-delay="80">Cutting Stories That <span>Hold Attention</span></h1>
+    <p data-aos="fade-up" data-aos-delay="160">
+        I'm Ayham Nidal Dabdoub — a post-production specialist who edits, grades, and animates
+        footage into something worth watching all the way through.
+    </p>
+    <button class="play-btn" id="heroPlayBtn" data-aos="zoom-in" data-aos-delay="240" aria-label="Play showreel">
+        <i class="fa-solid fa-play"></i>
+    </button>
+    <p class="play-label" data-aos="fade-up" data-aos-delay="280">Watch the Showreel</p>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="services" id="services">
+    <div class="section-title" data-aos="fade-up">
+        <h1>Services</h1>
+        <p>Everything a project needs from raw footage to final export.</p>
     </div>
-  </div>
-
-  <div class="cursor-dot" id="cursorDot"></div>
-  <div class="cursor-glow" id="cursorGlow"></div>
-
-  <div id="particles-js" class="particles-bg"></div>
-
-  <header class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="#" class="nav-logo">
-        <span class="logo-mark"><i class="fa-solid fa-clapperboard"></i></span>
-        <span class="logo-text">AURA<span class="highlight">MOTION</span></span>
-      </a>
-      
-      <nav class="nav-menu" id="navMenu">
-        <a href="#hero" class="nav-link active">Home</a>
-        <a href="#services" class="nav-link">Services</a>
-        <a href="#workflow" class="nav-link">Workflow</a>
-        <a href="#software" class="nav-link">Software</a>
-        <a href="#portfolio" class="nav-link">Portfolio</a>
-        <a href="#stats" class="nav-link">Metrics</a>
-        <a href="#contact" class="nav-link">Contact</a>
-      </nav>
-
-      <div class="nav-actions">
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light mode">
-          <i class="fa-solid fa-moon moon-icon"></i>
-          <i class="fa-solid fa-sun sun-icon"></i>
-        </button>
-        <a href="#contact" class="btn btn-primary nav-cta">Book Edit</a>
-        <button class="hamburger" id="hamburger" aria-label="Open menu">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <section id="hero" class="hero-section">
-    <div class="hero-bg-shapes">
-      <div class="shape shape-1"></div>
-      <div class="shape shape-2"></div>
-      <div class="grid-overlay"></div>
-    </div>
-    
-    <div class="container hero-container">
-      <div class="hero-content" data-aos="fade-right" data-aos-duration="1000">
-        <div class="hero-badge">
-          <span class="badge-dot"></span> Post-Production & Motion Specialist
+    <div class="services-grid">
+        <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+            <i class="fa-solid fa-film"></i>
+            <h3>Video Editing</h3>
+            <p>Narrative pacing, cutting on action, and structure that keeps a viewer watching.</p>
         </div>
-        <h1 class="hero-title">Crafting High-Octane <span class="gradient-text">Visual Stories</span> & FX.</h1>
-        <p class="hero-subtitle">Transforming raw footage into seamless narrative masterpieces. Expert video editing, cinematic color grading, high-end motion graphics, and sound design.</p>
-        
-        <div class="hero-actions">
-          <a href="#portfolio" class="btn btn-primary btn-glow">
-            <span>Watch Showreel</span>
-            <i class="fa-solid fa-play"></i>
-          </a>
-          <a href="#workflow" class="btn btn-secondary">
-            <span>Pipeline Process</span>
-          </a>
+        <div class="service-card" data-aos="fade-up" data-aos-delay="60">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <h3>Motion Graphics</h3>
+            <p>Animated titles, lower thirds, and kinetic typography built in After Effects.</p>
         </div>
-
-        <div class="hero-trust">
-          <p>Featured work and content engineered for top channels & brands</p>
-          <div class="trust-icons">
+        <div class="service-card" data-aos="fade-up" data-aos-delay="120">
+            <i class="fa-solid fa-palette"></i>
+            <h3>Color Grading</h3>
+            <p>Consistent, intentional color across a whole project — mood built through grade.</p>
+        </div>
+        <div class="service-card" data-aos="fade-up" data-aos-delay="180">
+            <i class="fa-solid fa-volume-high"></i>
+            <h3>Sound Design</h3>
+            <p>Music timing, SFX layering, and audio cleanup so a cut feels as good as it looks.</p>
+        </div>
+        <div class="service-card" data-aos="fade-up" data-aos-delay="240">
             <i class="fa-brands fa-youtube"></i>
-            <i class="fa-brands fa-vimeo-v"></i>
-            <i class="fa-brands fa-tiktok"></i>
-            <i class="fa-brands fa-instagram"></i>
-          </div>
+            <h3>YouTube Editing</h3>
+            <p>Retention-focused edits — pacing, captions, and thumbnails built for the platform.</p>
         </div>
-      </div>
-
-      <div class="hero-visual" data-aos="fade-left" data-aos-duration="1000">
-        <div class="interactive-video-card glass-panel gradient-border">
-          <div class="card-glow"></div>
-          <div class="video-preview-wrapper">
-            <div class="video-placeholder">
-              <i class="fa-solid fa-film preview-icon"></i>
-              <div class="timeline-ticks">
-                <span>00:00</span><span>00:15</span><span>00:30</span><span>00:45</span>
-              </div>
-            </div>
-            <button class="play-btn-pulse" id="heroPlayBtn" aria-label="Play Showreel">
-              <i class="fa-solid fa-play"></i>
-            </button>
-          </div>
-          <div class="video-meta">
-            <span class="meta-tag">4K HDR | 60 FPS</span>
-            <span class="meta-title">2026 Director's Cut Reel</span>
-          </div>
+        <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+            <i class="fa-solid fa-bullhorn"></i>
+            <h3>Commercial Ads</h3>
+            <p>Short-form, punchy edits built to sell a product or idea in under 60 seconds.</p>
         </div>
-      </div>
     </div>
-  </section>
+</section>
 
-  <section id="services" class="section services-section dark-bg">
-    <div class="container">
-      <div class="section-header text-center" data-aos="fade-up">
-        <span class="section-tag">Post-Production</span>
-        <h2 class="section-title">End-To-End Video Solutions</h2>
-        <p class="section-desc">From raw clips to broadcast-ready visual perfection across every digital platform.</p>
-      </div>
-
-      <div class="grid grid-3">
-        <div class="service-card glass-panel gradient-border" data-aos="zoom-in" data-aos-delay="100">
-          <div class="service-number">01</div>
-          <i class="fa-solid fa-scissors service-icon"></i>
-          <h3>Commercial Video Editing</h3>
-          <p>Rhythmic pacing, seamless cuts, and narrative flow tailored for corporate commercials and brand films.</p>
-          <ul class="service-list">
-            <li><i class="fa-solid fa-check"></i> Multi-Camera Editing</li>
-            <li><i class="fa-solid fa-check"></i> Dynamic Jump Cuts & Trimming</li>
-            <li><i class="fa-solid fa-check"></i> Pace & Rhythm Optimization</li>
-          </ul>
-        </div>
-
-        <div class="service-card glass-panel gradient-border" data-aos="zoom-in" data-aos-delay="200">
-          <div class="service-number">02</div>
-          <i class="fa-solid fa-wand-magic-sparkles service-icon"></i>
-          <h3>Motion Graphics & VFX</h3>
-          <p>Engaging 2D/3D title sequences, kinetic typography, lower thirds, and complex visual effects.</p>
-          <ul class="service-list">
-            <li><i class="fa-solid fa-check"></i> Title Sequences & Lower Thirds</li>
-            <li><i class="fa-solid fa-check"></i> 2D/3D Object Tracking</li>
-            <li><i class="fa-solid fa-check"></i> Logo Animation & Stings</li>
-          </ul>
-        </div>
-
-        <div class="service-card glass-panel gradient-border" data-aos="zoom-in" data-aos-delay="300">
-          <div class="service-number">03</div>
-          <i class="fa-solid fa-droplet service-icon"></i>
-          <h3>Cinematic Color Grading</h3>
-          <p>Transforming flat LOG profiles into rich, emotionally resonant cinematic visual palettes.</p>
-          <ul class="service-list">
-            <li><i class="fa-solid fa-check"></i> Shot Matching & Correction</li>
-            <li><i class="fa-solid fa-check"></i> Custom LUT Generation</li>
-            <li><i class="fa-solid fa-check"></i> Skin Tone Perfection</li>
-          </ul>
-        </div>
-
-        <div class="service-card glass-panel gradient-border" data-aos="zoom-in" data-aos-delay="100">
-          <div class="service-number">04</div>
-          <i class="fa-solid fa-sliders service-icon"></i>
-          <h3>Sound Design & Audio Mix</h3>
-          <p>Immersive soundscapes, Foley effects, vocal cleaning, and punchy audio mastering.</p>
-          <ul class="service-list">
-            <li><i class="fa-solid fa-check"></i> Noise Reduction & EQ</li>
-            <li><i class="fa-solid fa-check"></i> Foley & SFX Layering</li>
-            <li><i class="fa-solid fa-check"></i> EBU R128 Audio Normalization</li>
-          </ul>
-        </div>
-
-        <div class="service-card glass-panel gradient-border" data-aos="zoom-in" data-aos-delay="200">
-          <div class="service-number">05</div>
-          <i class="fa-brands fa-youtube service-icon"></i>
-          <h3>YouTube & Content Editing</h3>
-          <p>High-retention editing engineered with hook packaging, dynamic transitions, and viral pacing.</p>
-          <ul class="service-list">
-            <li><i class="fa-solid fa-check"></i> Engagement Hook Strategy</li>
-            <li><i class="fa-solid fa-check"></i> Custom Pop-up Graphics</li>
-            <li><i class="fa-solid fa-check"></i> B-Roll Integration</li>
-          </ul>
-        </div>
-
-        <div class="service-card glass-panel gradient-border" data-aos="zoom-in" data-aos-delay="300">
-          <div class="service-number">06</div>
-          <i class="fa-solid fa-rectangle-ad service-icon"></i>
-          <h3>Social Ads & Shorts</h3>
-          <p>Vertical high-converting video ads optimized for TikTok, Instagram Reels, and YouTube Shorts.</p>
-          <ul class="service-list">
-            <li><i class="fa-solid fa-check"></i> 9:16 Vertical Optimization</li>
-            <li><i class="fa-solid fa-check"></i> Animated Captions & Subtitles</li>
-            <li><i class="fa-solid fa-check"></i> Fast-Paced CTA Delivery</li>
-          </ul>
-        </div>
-      </div>
+<!-- ================= WORKFLOW TIMELINE ================= -->
+<section class="workflow" id="workflow">
+    <div class="section-title" data-aos="fade-up">
+        <h1>Workflow <span>Timeline</span></h1>
+        <p>Six stages, every project, in the same order.</p>
     </div>
-  </section>
-
-  <section id="workflow" class="section workflow-section">
-    <div class="container">
-      <div class="section-header text-center" data-aos="fade-up">
-        <span class="section-tag">Editing Pipeline</span>
-        <h2 class="section-title">The Post-Production Workflow</h2>
-      </div>
-
-      <div class="timeline">
-        <div class="timeline-item" data-aos="fade-right">
-          <div class="timeline-dot">1</div>
-          <div class="timeline-content glass-card">
-            <span class="step-badge">Phase 01</span>
-            <h3>Ingest & Organization</h3>
-            <p>Backing up raw media, creating proxies for high-res clips, organizing bin structures, and logging metadata.</p>
-          </div>
+    <div class="workflow-track">
+        <div class="workflow-step" data-aos="fade-up" data-aos-delay="0">
+            <span class="step-num">01</span>
+            <h3>Import</h3>
+            <p>Organizing raw footage, proxies, and audio before a single cut is made.</p>
         </div>
-
-        <div class="timeline-item" data-aos="fade-left">
-          <div class="timeline-dot">2</div>
-          <div class="timeline-content glass-card">
-            <span class="step-badge">Phase 02</span>
-            <h3>Assembly & Rough Cut</h3>
-            <p>Selecting the best takes, setting up story structure on the timeline, and crafting the narrative core.</p>
-          </div>
+        <div class="workflow-step" data-aos="fade-up" data-aos-delay="60">
+            <span class="step-num">02</span>
+            <h3>Editing</h3>
+            <p>Building the rough cut — structure, pacing, and story first.</p>
         </div>
-
-        <div class="timeline-item" data-aos="fade-right">
-          <div class="timeline-dot">3</div>
-          <div class="timeline-content glass-card">
-            <span class="step-badge">Phase 03</span>
-            <h3>Fine Cut & Motion Effects</h3>
-            <p>Polishing transitions, integrating dynamic motion graphics, lower thirds, and complex visual effects.</p>
-          </div>
+        <div class="workflow-step" data-aos="fade-up" data-aos-delay="120">
+            <span class="step-num">03</span>
+            <h3>Effects</h3>
+            <p>Motion graphics, titles, and visual effects layered into the cut.</p>
         </div>
-
-        <div class="timeline-item" data-aos="fade-left">
-          <div class="timeline-dot">4</div>
-          <div class="timeline-content glass-card">
-            <span class="step-badge">Phase 04</span>
-            <h3>Color Grading & Sound FX</h3>
-            <p>Applying primary/secondary color correction, matching shots, building soundscapes, and mastering audio levels.</p>
-          </div>
+        <div class="workflow-step" data-aos="fade-up" data-aos-delay="180">
+            <span class="step-num">04</span>
+            <h3>Color</h3>
+            <p>Grading the whole timeline for a consistent, intentional look.</p>
         </div>
-
-        <div class="timeline-item" data-aos="fade-right">
-          <div class="timeline-dot">5</div>
-          <div class="timeline-content glass-card">
-            <span class="step-badge">Phase 05</span>
-            <h3>Final Export & Delivery</h3>
-            <p>Encoding multi-format deliverables (ProRes, H.264, H.265) targeted for cinema, TV, or social web platforms.</p>
-          </div>
+        <div class="workflow-step" data-aos="fade-up" data-aos-delay="240">
+            <span class="step-num">05</span>
+            <h3>Audio</h3>
+            <p>Mixing dialogue, music, and sound effects to broadcast-ready levels.</p>
         </div>
-      </div>
+        <div class="workflow-step" data-aos="fade-up" data-aos-delay="300">
+            <span class="step-num">06</span>
+            <h3>Export</h3>
+            <p>Final delivery in every format and aspect ratio the platform needs.</p>
+        </div>
     </div>
-  </section>
+</section>
 
-  <section id="software" class="section software-section dark-bg">
-    <div class="container">
-      <div class="section-header text-center" data-aos="fade-up">
-        <span class="section-tag">Tech Stack</span>
-        <h2 class="section-title">Software Mastery</h2>
-      </div>
-
-      <div class="grid grid-5 text-center">
-        <div class="software-card glass-panel" data-aos="flip-left" data-aos-delay="100">
-          <div class="soft-icon pr"><i class="fa-solid fa-photo-film"></i></div>
-          <h4>Premiere Pro</h4>
-          <span class="soft-level">Expert / Master</span>
-        </div>
-
-        <div class="software-card glass-panel" data-aos="flip-left" data-aos-delay="200">
-          <div class="soft-icon ae"><i class="fa-solid fa-compact-disc"></i></div>
-          <h4>After Effects</h4>
-          <span class="soft-level">VFX & Motion</span>
-        </div>
-
-        <div class="software-card glass-panel" data-aos="flip-left" data-aos-delay="300">
-          <div class="soft-icon dv"><i class="fa-solid fa-eye-dropper"></i></div>
-          <h4>DaVinci Resolve</h4>
-          <span class="soft-level">Color Grading</span>
-        </div>
-
-        <div class="software-card glass-panel" data-aos="flip-left" data-aos-delay="400">
-          <div class="soft-icon ps"><i class="fa-solid fa-image"></i></div>
-          <h4>Photoshop</h4>
-          <span class="soft-level">Asset Prep</span>
-        </div>
-
-        <div class="software-card glass-panel" data-aos="flip-left" data-aos-delay="500">
-          <div class="soft-icon ai"><i class="fa-solid fa-bezier-curve"></i></div>
-          <h4>Illustrator</h4>
-          <span class="soft-level">Vector Assets</span>
-        </div>
-      </div>
+<!-- ================= SOFTWARE ================= -->
+<section class="software" id="software">
+    <div class="section-title" data-aos="fade-up">
+        <h1>Software</h1>
     </div>
-  </section>
-
-  <section id="portfolio" class="section portfolio-section">
-    <div class="container">
-      <div class="section-header text-center" data-aos="fade-up">
-        <span class="section-tag">Showcase</span>
-        <h2 class="section-title">Featured Video Projects</h2>
-      </div>
-
-      <div class="grid grid-2">
-        <div class="video-card glass-panel gradient-border" data-aos="fade-right">
-          <div class="video-thumb">
-            <div class="video-placeholder-graphic bg-v1">
-              <i class="fa-solid fa-car"></i>
-            </div>
-            <button class="play-overlay-btn" data-video-id="v1">
-              <i class="fa-solid fa-play"></i>
-            </button>
-            <span class="duration">02:15</span>
-          </div>
-          <div class="video-card-body">
-            <span class="v-category">Commercial Ad</span>
-            <h3>Apex Hypercar Launch Film</h3>
-            <p>Fast-paced automotive commercial with heavy motion graphics, audio sync, and stylized color grading.</p>
-          </div>
+    <div class="software-grid">
+        <div class="software-card" data-aos="fade-up" data-aos-delay="0">
+            <i class="fa-brands fa-adobe"></i>
+            <p>Premiere Pro</p>
         </div>
-
-        <div class="video-card glass-panel gradient-border" data-aos="fade-left">
-          <div class="video-thumb">
-            <div class="video-placeholder-graphic bg-v2">
-              <i class="fa-solid fa-gamepad"></i>
-            </div>
-            <button class="play-overlay-btn" data-video-id="v2">
-              <i class="fa-solid fa-play"></i>
-            </button>
-            <span class="duration">01:45</span>
-          </div>
-          <div class="video-card-body">
-            <span class="v-category">Motion Graphics</span>
-            <h3>Cyberpunk Title Sequence</h3>
-            <p>Fully animated 3D HUD elements, kinetic typography, glitch effects, and futuristic sound design.</p>
-          </div>
+        <div class="software-card" data-aos="fade-up" data-aos-delay="60">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <p>After Effects</p>
         </div>
-
-        <div class="video-card glass-panel gradient-border" data-aos="fade-right">
-          <div class="video-thumb">
-            <div class="video-placeholder-graphic bg-v3">
-              <i class="fa-solid fa-plane"></i>
-            </div>
-            <button class="play-overlay-btn" data-video-id="v3">
-              <i class="fa-solid fa-play"></i>
-            </button>
-            <span class="duration">04:30</span>
-          </div>
-          <div class="video-card-body">
-            <span class="v-category">Documentary</span>
-            <h3>Uncharted Wilderness Reel</h3>
-            <p>Cinematic nature documentary featuring organic transitions, audio mastering, and LOG color grading.</p>
-          </div>
+        <div class="software-card" data-aos="fade-up" data-aos-delay="120">
+            <i class="fa-solid fa-image"></i>
+            <p>Photoshop</p>
         </div>
-
-        <div class="video-card glass-panel gradient-border" data-aos="fade-left">
-          <div class="video-thumb">
-            <div class="video-placeholder-graphic bg-v4">
-              <i class="fa-brands fa-youtube"></i>
-            </div>
-            <button class="play-overlay-btn" data-video-id="v4">
-              <i class="fa-solid fa-play"></i>
-            </button>
-            <span class="duration">08:20</span>
-          </div>
-          <div class="video-card-body">
-            <span class="v-category">YouTube High Retention</span>
-            <h3>Tech Ecosystem Breakdown</h3>
-            <p>High-engagement tech review with custom pop-ups, sound effects, B-roll integration, and fast pacing.</p>
-          </div>
+        <div class="software-card" data-aos="fade-up" data-aos-delay="180">
+            <i class="fa-solid fa-pen-nib"></i>
+            <p>Illustrator</p>
         </div>
-      </div>
+        <div class="software-card" data-aos="fade-up" data-aos-delay="240">
+            <i class="fa-solid fa-sliders"></i>
+            <p>DaVinci Resolve</p>
+        </div>
     </div>
-  </section>
+</section>
 
-  <section id="stats" class="section stats-section dark-bg">
-    <div class="container">
-      <div class="grid grid-4 text-center">
-        <div class="stat-card glass-card" data-aos="fade-up" data-aos-delay="100">
-          <div class="stat-number" data-target="2400">0</div>
-          <div class="stat-label">Hours Edited</div>
-        </div>
-        <div class="stat-card glass-card" data-aos="fade-up" data-aos-delay="200">
-          <div class="stat-number" data-target="320">0</div>
-          <div class="stat-label">Videos Produced</div>
-        </div>
-        <div class="stat-card glass-card" data-aos="fade-up" data-aos-delay="300">
-          <div class="stat-number" data-target="95">0</div>
-          <div class="stat-label">Happy Clients</div>
-        </div>
-        <div class="stat-card glass-card" data-aos="fade-up" data-aos-delay="400">
-          <div class="stat-number" data-target="150">0</div>
-          <div class="stat-label">Million Combined Views</div>
-        </div>
-      </div>
+<!-- ================= PORTFOLIO ================= -->
+<section class="portfolio" id="portfolio">
+    <div class="section-title" data-aos="fade-up">
+        <h1>Video <span>Portfolio</span></h1>
+        <p>Click a thumbnail to play — sound on.</p>
     </div>
-  </section>
-
-  <section class="section testimonials-section">
-    <div class="container">
-      <div class="section-header text-center" data-aos="fade-up">
-        <span class="section-tag">Reviews</span>
-        <h2 class="section-title">Client Praise</h2>
-      </div>
-
-      <div class="grid grid-2">
-        <div class="testimonial-card glass-panel" data-aos="fade-right">
-          <div class="stars">★★★★★</div>
-          <p class="quote">"The motion graphics and pacing delivered on our product launch video doubled our typical conversion rate. The sound design alone gives it a Hollywood feel."</p>
-          <div class="client-meta">
-            <div class="avatar"><i class="fa-solid fa-clapperboard"></i></div>
-            <div>
-              <div class="client-name">David Sterling</div>
-              <div class="client-title">Creative Director, Apex Media</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="testimonial-card glass-panel" data-aos="fade-left">
-          <div class="stars">★★★★★</div>
-          <p class="quote">"Retention numbers skyrocketed after taking over our YouTube post-production. The graphics, storytelling, and color grading are world-class."</p>
-          <div class="client-meta">
-            <div class="avatar"><i class="fa-solid fa-headset"></i></div>
-            <div>
-              <div class="client-name">Sarah Jenkins</div>
-              <div class="client-title">Content Creator (1.2M Subs)</div>
-            </div>
-          </div>
-        </div>
-      </div>
+    <div class="video-grid" id="videoGrid">
+        <!-- Video cards injected by JS from images/videos/*.mp4 + poster thumbnails -->
     </div>
-  </section>
+</section>
 
-  <section class="section faq-section dark-bg">
-    <div class="container">
-      <div class="section-header text-center" data-aos="fade-up">
-        <span class="section-tag">Clarifications</span>
-        <h2 class="section-title">Frequently Asked Questions</h2>
-      </div>
-
-      <div class="faq-accordion">
-        <div class="faq-item glass-panel" data-aos="fade-up">
-          <button class="faq-question">
-            <span>How do we transfer large raw footage files?</span>
-            <i class="fa-solid fa-chevron-down"></i>
-          </button>
-          <div class="faq-answer">
-            <p>We utilize high-speed cloud platforms like MASV, Frame.io, or Google Drive for secure, uncompressed raw footage transfer and proxy creation.</p>
-          </div>
-        </div>
-
-        <div class="faq-item glass-panel" data-aos="fade-up">
-          <button class="faq-question">
-            <span>What is your typical turnaround time for a project?</span>
-            <i class="fa-solid fa-chevron-down"></i>
-          </button>
-          <div class="faq-answer">
-            <p>Short-form social ads take 48–72 hours. Full commercial projects or long-form videos take between 5 to 10 business days depending on motion graphics density.</p>
-          </div>
-        </div>
-
-        <div class="faq-item glass-panel" data-aos="fade-up">
-          <button class="faq-question">
-            <span>How are revision rounds managed?</span>
-            <i class="fa-solid fa-chevron-down"></i>
-          </button>
-          <div class="faq-answer">
-            <p>We use Frame.io where you can leave timestamped comments directly on the video screen, ensuring 100% accurate iterations.</p>
-          </div>
-        </div>
-      </div>
+<!-- ================= MOTION GRAPHICS SHOWCASE ================= -->
+<section class="motion-showcase" id="motion">
+    <div class="section-title" data-aos="fade-up">
+        <h1>Motion Graphics <span>Showcase</span></h1>
+        <p>Animated title cards and kinetic typography, built frame by frame.</p>
     </div>
-  </section>
+    <div class="motion-grid">
+        <div class="motion-card" data-aos="fade-up">
+            <i class="fa-solid fa-text-height"></i>
+            <h3>Kinetic Typography</h3>
+            <p>Text that moves with the rhythm of the voiceover or music track.</p>
+        </div>
+        <div class="motion-card" data-aos="fade-up" data-aos-delay="100">
+            <i class="fa-solid fa-shapes"></i>
+            <h3>Animated Titles</h3>
+            <p>Opening titles and lower-thirds designed to match each project's brand.</p>
+        </div>
+        <div class="motion-card" data-aos="fade-up" data-aos-delay="200">
+            <i class="fa-solid fa-chart-line"></i>
+            <h3>Data &amp; Infographics</h3>
+            <p>Animated charts and stat reveals that make numbers easy to follow.</p>
+        </div>
+    </div>
+</section>
 
-  <section id="contact" class="section contact-cta-section">
-    <div class="container text-center" data-aos="zoom-in">
-      <div class="cta-box glass-panel gradient-border">
-        <span class="section-tag">Let's Edit</span>
-        <h2>Have a Video Project in Mind?</h2>
-        <p>Let's elevate your footage into an engaging, high-converting visual experience.</p>
-        <a href="mailto:video@aurastudio.com" class="btn btn-primary btn-glow btn-lg">
-          <i class="fa-solid fa-paper-plane"></i> Start Post-Production
+<!-- ================= STATS ================= -->
+<section class="stats" id="stats">
+    <div class="stats-grid">
+        <div class="stat-card" data-aos="fade-up">
+            <div class="stat-number" data-count="600">0</div>
+            <p>Hours Edited</p>
+        </div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="80">
+            <div class="stat-number" data-count="80">0</div>
+            <p>Videos Produced</p>
+        </div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="160">
+            <div class="stat-number" data-count="20">0</div>
+            <p>Clients</p>
+        </div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="240">
+            <div class="stat-number" data-count="35">0</div>
+            <p>Projects</p>
+        </div>
+    </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="testimonials" id="testimonials">
+    <div class="section-title" data-aos="fade-up">
+        <h1>Client <span>Testimonials</span></h1>
+    </div>
+    <div class="testimonial-grid">
+        <div class="testimonial-card" data-aos="fade-up">
+            <i class="fa-solid fa-quote-left"></i>
+            <p>The pacing on our ad completely changed after the edit — it held attention start to finish.</p>
+            <h4>— Marketing Lead</h4>
+        </div>
+        <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+            <i class="fa-solid fa-quote-left"></i>
+            <p>Fast turnaround, clean color grade, and the motion graphics matched our brand perfectly.</p>
+            <h4>— Content Creator</h4>
+        </div>
+        <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+            <i class="fa-solid fa-quote-left"></i>
+            <p>Our retention on YouTube visibly improved after switching to Ayham's edits.</p>
+            <h4>— Channel Owner</h4>
+        </div>
+    </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq" id="faq">
+    <div class="section-title" data-aos="fade-up">
+        <h1>Frequently Asked <span>Questions</span></h1>
+    </div>
+    <div class="faq-list" data-aos="fade-up">
+        <div class="faq-item">
+            <button class="faq-question">What footage do you need from me? <i class="fa-solid fa-chevron-down"></i></button>
+            <div class="faq-answer"><p>Raw camera files or high-quality exports, plus any brand assets (logo, fonts, colors) if motion graphics are involved.</p></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">How long does an edit take? <i class="fa-solid fa-chevron-down"></i></button>
+            <div class="faq-answer"><p>Short-form content (under 3 minutes) usually takes 2–4 days. Longer projects with heavy motion graphics can take 1–2 weeks.</p></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">Do you handle color grading separately? <i class="fa-solid fa-chevron-down"></i></button>
+            <div class="faq-answer"><p>Yes — color grading can be included in a full edit or booked as its own pass on footage you've already cut.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= CONTACT CTA ================= -->
+<section class="contact-cta" id="contact">
+    <div class="contact-cta-inner" data-aos="zoom-in">
+        <h1>Got Footage That Needs a <span>Story?</span></h1>
+        <p>Send over your raw clips and let's turn them into something people actually finish watching.</p>
+        <a href="https://api.whatsapp.com/send/?phone=962790062346&text=Hi+Ayham%21+I%27d+like+to+talk+about+a+video+editing+project.&type=phone_number&app_absent=0" class="btn-primary">
+            <i class="fa-brands fa-whatsapp"></i> Start the Conversation
         </a>
-      </div>
     </div>
-  </section>
+</section>
 
-  <div class="video-modal" id="videoModal">
-    <div class="modal-overlay" id="modalOverlay"></div>
-    <div class="modal-container glass-panel">
-      <button class="modal-close" id="modalClose">&times;</button>
-      <div class="modal-video-wrapper">
-        <div class="video-player-placeholder">
-          <i class="fa-solid fa-circle-play player-icon"></i>
-          <p id="videoModalTitle">Playing Video Project...</p>
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <h3>CUT<span>.</span></h3>
+            <p>Video editing &amp; motion graphics by Ayham Nidal Dabdoub.</p>
         </div>
-      </div>
+        <div class="footer-socials">
+            <a href="tel:+962790062346"><i class="fa fa-phone" aria-hidden="true"></i></a>
+            <a href="https://www.instagram.com/ayham.dabdoub/"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.linkedin.com/in/ayham-nidal-dabdoub-54457a252/"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="index.html"><i class="fa-solid fa-house"></i></a>
+        </div>
     </div>
-  </div>
+    <p class="footer-bottom">&copy; <span id="footerYear"></span> Ayham Nidal Dabdoub. All rights reserved.</p>
+</footer>
 
-  <button class="scroll-top" id="scrollTopBtn" aria-label="Scroll to top">
-    <i class="fa-solid fa-arrow-up"></i>
-  </button>
+<!-- ================= VIDEO POPUP PLAYER ================= -->
+<div class="video-modal" id="videoModal">
+    <button class="video-modal-close" id="videoModalClose" aria-label="Close">&times;</button>
+    <video id="videoModalPlayer" controls></video>
+</div>
 
-  <footer class="footer-section">
-    <div class="container text-center">
-      <p>&copy; 2026 Aura Motion Studio. Precision Editing & VFX. All rights reserved.</p>
-    </div>
-  </footer>
+<!-- ================= SCROLL TO TOP ================= -->
+<button id="scrollTopBtn" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
 
-  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-  <script src="app5.js"></script>
+<!-- ================= SCRIPTS ================= -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({ duration: 900, once: true, offset: 100 });
+</script>
+<script src="app5.js"></script>
+
 </body>
 </html>

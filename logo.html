@@ -1,609 +1,388 @@
+<!--
+=============================================================
+  AYHAM DABDOUB — BRANDING & LOGO DESIGN
+  logo.html
+  ---------------------------------------------------------
+  Extends the main portfolio's design language (glass cards,
+  AOS animations, particle background, lightbox) into a
+  dedicated branding/identity-design showcase. Theme: blue
+  (#3B82F6 / #60A5FA) on dark navy, per the brief.
+  Styled by style4.css, behavior driven by app4.js.
+  Sections: Hero → Brand Philosophy → Services → Creative
+  Process → Logo Gallery → Featured Projects → Stats →
+  Testimonials → FAQ → Contact → Footer.
+=============================================================
+-->
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Brand Identity & Logo Design Specialist Portfolio - Premium Visual Systems and Brand Engineering.">
-  <title>Brand & Logo Design Specialist | Creative Studio</title>
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
-  <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
-  
-  <link rel="stylesheet" href="style4.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Branding & logo design portfolio of Ayham Nidal Dabdoub — visual identity, logo design, and brand systems.">
+<title>Branding &amp; Logo Design | Ayham Dabdoub</title>
+<link rel="icon" href="images/profile.png" type="image/png">
+<link rel="stylesheet" href="style4.css">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
 
-  <div id="preloader" class="preloader">
-    <div class="loader-content">
-      <div class="loader-logo">
-        <svg class="loader-svg" viewBox="0 0 100 100">
-          <polygon points="50,10 90,90 10,90" class="triangle-path"></polygon>
-          <circle cx="50" cy="50" r="15" class="circle-path"></circle>
-        </svg>
-      </div>
-      <div class="loader-progress"><div class="loader-bar" id="loaderBar"></div></div>
-      <p class="loader-text">Constructing Visual Identity Systems...</p>
+<!-- ================= LOADING SCREEN ================= -->
+<div class="loading-screen" id="loadingScreen">
+    <div class="loader-mark"><i class="fa-solid fa-swatchbook"></i></div>
+    <div class="loader-bar"><span></span></div>
+</div>
+
+<!-- ================= MOUSE-FOLLOW GLOW ================= -->
+<div class="mouse-glow" id="mouseGlow" aria-hidden="true"></div>
+
+<!-- ================= NAVBAR ================= -->
+<header>
+<nav>
+<h2 class="logo">BRAND<span>.</span></h2>
+<div class="nav-actions">
+<button id="theme-btn" type="button" aria-label="Toggle theme">🌙</button>
+<button id="nav-burger" type="button" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+<ul id="nav-links">
+<li><a href="index.html">Portfolio</a></li>
+<li><a href="#home" class="nav-link">Home</a></li>
+<li><a href="#philosophy" class="nav-link">Philosophy</a></li>
+<li><a href="#services" class="nav-link">Services</a></li>
+<li><a href="#process" class="nav-link">Process</a></li>
+<li><a href="#gallery" class="nav-link">Gallery</a></li>
+<li><a href="#projects" class="nav-link">Case Studies</a></li>
+<li><a href="#contact" class="nav-link">Contact</a></li>
+</ul>
+</div>
+</nav>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero-logo" id="home">
+    <div class="hero-logo-graphic" aria-hidden="true">
+        <span class="mark mark-1"><i class="fa-solid fa-shapes"></i></span>
+        <span class="mark mark-2"><i class="fa-solid fa-pen-nib"></i></span>
+        <span class="mark mark-3"><i class="fa-solid fa-palette"></i></span>
     </div>
-  </div>
-
-  <div class="cursor-dot" id="cursorDot"></div>
-  <div class="cursor-glow" id="cursorGlow"></div>
-
-  <header class="navbar" id="navbar">
-    <div class="nav-container">
-      <a href="#" class="nav-logo">
-        <span class="logo-mark">▲</span>
-        <span class="logo-text">AURA<span class="highlight">STUDIO</span></span>
-      </a>
-      
-      <nav class="nav-menu" id="navMenu">
-        <a href="#hero" class="nav-link active">Home</a>
-        <a href="#philosophy" class="nav-link">Philosophy</a>
-        <a href="#services" class="nav-link">Services</a>
-        <a href="#process" class="nav-link">Process</a>
-        <a href="#gallery" class="nav-link">Gallery</a>
-        <a href="#work" class="nav-link">Work</a>
-        <a href="#contact" class="nav-link">Contact</a>
-      </nav>
-
-      <div class="nav-actions">
-        <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light mode">
-          <i class="fa-solid fa-moon moon-icon"></i>
-          <i class="fa-solid fa-sun sun-icon"></i>
-        </button>
-        <a href="#contact" class="btn btn-primary nav-cta">Start Project</a>
-        <button class="hamburger" id="hamburger" aria-label="Open menu">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
+    <span class="eyebrow" data-aos="fade-up">Brand Identity Designer</span>
+    <h1 data-aos="fade-up" data-aos-delay="80">Building Brands That <span>Mean Something</span></h1>
+    <p data-aos="fade-up" data-aos-delay="160">
+        I'm Ayham Nidal Dabdoub — a logo designer and visual identity specialist who turns a
+        founder's idea into a mark, a palette, and a system a brand can grow into.
+    </p>
+    <div class="buttons" data-aos="fade-up" data-aos-delay="240">
+        <a href="#gallery" class="btn-primary"><i class="fa-solid fa-images"></i> View Logo Gallery</a>
+        <a href="#contact" class="btn-outline"><i class="fa-solid fa-envelope"></i> Start a Project</a>
     </div>
-  </header>
+</section>
 
-  <section id="hero" class="hero-section">
-    <div class="hero-bg-shapes">
-      <div class="shape shape-1"></div>
-      <div class="shape shape-2"></div>
-      <div class="grid-overlay"></div>
+<!-- ================= BRAND PHILOSOPHY ================= -->
+<section class="philosophy" id="philosophy">
+    <div class="section-title" data-aos="fade-up">
+        <h1>Brand <span>Philosophy</span></h1>
+        <p>What I believe good branding has to do, before it can look good.</p>
     </div>
-    
-    <div class="container hero-container">
-      <div class="hero-content" data-aos="fade-right" data-aos-duration="1000">
-        <div class="hero-badge">
-          <span class="badge-dot"></span> Brand Identity & Logo Specialist
+    <div class="philosophy-grid">
+        <div class="philosophy-card" data-aos="fade-up">
+            <i class="fa-solid fa-compass"></i>
+            <h3>Why Branding Matters</h3>
+            <p>A logo isn't decoration — it's the fastest signal a business sends about who it is. Good branding earns trust before a single word is read.</p>
         </div>
-        <h1 class="hero-title">Architecting Iconic <span class="gradient-text">Brand Identities</span> That Scale.</h1>
-        <p class="hero-subtitle">Transforming vision into high-impact visual systems. Crafting memorable logos, meticulous guidelines, and cohesive brand experiences that command market leadership.</p>
-        
-        <div class="hero-actions">
-          <a href="#gallery" class="btn btn-primary btn-glow">
-            <span>Explore Portfolio</span>
-            <i class="fa-solid fa-arrow-right"></i>
-          </a>
-          <a href="#process" class="btn btn-secondary">
-            <span>The Methodology</span>
-          </a>
+        <div class="philosophy-card" data-aos="fade-up" data-aos-delay="100">
+            <i class="fa-solid fa-brain"></i>
+            <h3>Design Thinking</h3>
+            <p>Every mark starts with a question, not a shape: who is this for, what do they need to feel, and what has to be true for this brand to be believed?</p>
         </div>
-
-        <div class="hero-trust">
-          <p>Trusted by forward-thinking companies worldwide</p>
-          <div class="trust-icons">
-            <i class="fa-brands fa-stripe"></i>
-            <i class="fa-brands fa-figma"></i>
-            <i class="fa-brands fa-spotify"></i>
-            <i class="fa-brands fa-airbnb"></i>
-          </div>
+        <div class="philosophy-card" data-aos="fade-up" data-aos-delay="200">
+            <i class="fa-solid fa-arrows-spin"></i>
+            <h3>Creative Process</h3>
+            <p>Research before sketching, sketching before software. The process below is the same one behind every identity in this gallery.</p>
         </div>
-      </div>
-
-      <div class="hero-visual" data-aos="fade-left" data-aos-duration="1000">
-        <div class="interactive-logo-card glass-panel">
-          <div class="card-glow"></div>
-          <svg class="interactive-vector" viewBox="0 0 300 300" id="heroVector">
-            <defs>
-              <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" style="stop-color:#3B82F6;stop-opacity:1" />
-                <stop offset="100%" style="stop-color:#60A5FA;stop-opacity:1" />
-              </linearGradient>
-            </defs>
-            <circle cx="150" cy="150" r="100" stroke="url(#grad1)" stroke-width="4" fill="none" class="animated-circle"/>
-            <polygon points="150,60 230,210 70,210" stroke="#60A5FA" stroke-width="3" fill="none" class="animated-poly"/>
-            <circle cx="150" cy="160" r="25" fill="#3B82F6" class="animated-core"/>
-          </svg>
-          <div class="vector-nodes">
-            <span class="node n-1"></span>
-            <span class="node n-2"></span>
-            <span class="node n-3"></span>
-          </div>
-        </div>
-      </div>
     </div>
-  </section>
+</section>
 
-  <section id="philosophy" class="section philosophy-section">
-    <div class="container">
-      <div class="section-header text-center" data-aos="fade-up">
-        <span class="section-tag">Core Philosophy</span>
-        <h2 class="section-title">Design Thinking Driven By Strategy</h2>
-        <p class="section-desc">A brand is not just a logo; it is the emotional and visual anchor of your company's market existence.</p>
-      </div>
-
-      <div class="grid grid-3">
-        <div class="glass-card phil-card" data-aos="fade-up" data-aos-delay="100">
-          <div class="card-icon"><i class="fa-solid fa-brain"></i></div>
-          <h3>Strategic Purpose</h3>
-          <p>Every line, stroke, and color curve is built on deep market research and target audience psychology to ensure longevity and impact.</p>
-        </div>
-
-        <div class="glass-card phil-card" data-aos="fade-up" data-aos-delay="200">
-          <div class="card-icon"><i class="fa-solid fa-compass-drafting"></i></div>
-          <h3>Mathematical Precision</h3>
-          <p>Leveraging geometric grids, golden ratios, and optical alignment to create logos that are visually balanced and scalable across any medium.</p>
-        </div>
-
-        <div class="glass-card phil-card" data-aos="fade-up" data-aos-delay="300">
-          <div class="card-icon"><i class="fa-solid fa-layer-group"></i></div>
-          <h3>Systemic Consistency</h3>
-          <p>Building comprehensive design systems that empower your team to maintain flawless visual integrity across digital and physical touchpoints.</p>
-        </div>
-      </div>
+<!-- ================= SERVICES ================= -->
+<section class="services" id="services">
+    <div class="section-title" data-aos="fade-up">
+        <h1>Services</h1>
+        <p>Everything a brand needs to show up consistently, everywhere.</p>
     </div>
-  </section>
-
-  <section id="services" class="section services-section dark-bg">
-    <div class="container">
-      <div class="section-header text-center" data-aos="fade-up">
-        <span class="section-tag">Capabilities</span>
-        <h2 class="section-title">Comprehensive Branding Services</h2>
-      </div>
-
-      <div class="grid grid-3">
-        <div class="service-card glass-panel" data-aos="zoom-in" data-aos-delay="100">
-          <div class="service-number">01</div>
-          <i class="fa-solid fa-vector-square service-icon"></i>
-          <h3>Logo Design & Marks</h3>
-          <p>Memorable, versatile mark systems that communicate core values in a fraction of a second.</p>
-          <ul class="service-list">
-            <li><i class="fa-solid fa-check"></i> Monograms & Wordmarks</li>
-            <li><i class="fa-solid fa-check"></i> Dynamic Abstract Marks</li>
-            <li><i class="fa-solid fa-check"></i> Scalable Vector Architecture</li>
-          </ul>
+    <div class="services-grid">
+        <div class="service-card" data-aos="fade-up" data-aos-delay="0">
+            <i class="fa-solid fa-signature"></i>
+            <h3>Logo Design</h3>
+            <p>Wordmarks, symbols, and combination marks built to work at any size, in any color.</p>
         </div>
-
-        <div class="service-card glass-panel" data-aos="zoom-in" data-aos-delay="200">
-          <div class="service-number">02</div>
-          <i class="fa-solid fa-palette service-icon"></i>
-          <h3>Visual Identity Systems</h3>
-          <p>End-to-end visual ecosystem construction designed for modern digital-first applications.</p>
-          <ul class="service-list">
-            <li><i class="fa-solid fa-check"></i> Color Palette & Psychology</li>
-            <li><i class="fa-solid fa-check"></i> Custom Typography Systems</li>
-            <li><i class="fa-solid fa-check"></i> Brand Assets & Iconography</li>
-          </ul>
+        <div class="service-card" data-aos="fade-up" data-aos-delay="60">
+            <i class="fa-solid fa-layer-group"></i>
+            <h3>Visual Identity</h3>
+            <p>Color palettes, typography systems, and imagery style that extend the logo into a full brand look.</p>
         </div>
-
-        <div class="service-card glass-panel" data-aos="zoom-in" data-aos-delay="300">
-          <div class="service-number">03</div>
-          <i class="fa-solid fa-book-open service-icon"></i>
-          <h3>Brand Guidelines</h3>
-          <p>Exhaustive stylebooks ensuring pristine brand execution across external agencies and internal teams.</p>
-          <ul class="service-list">
-            <li><i class="fa-solid fa-check"></i> Clear Space & Usage Rules</li>
-            <li><i class="fa-solid fa-check"></i> Do's and Don'ts Matrix</li>
-            <li><i class="fa-solid fa-check"></i> Digital & Print Specs</li>
-          </ul>
+        <div class="service-card" data-aos="fade-up" data-aos-delay="120">
+            <i class="fa-solid fa-book-open"></i>
+            <h3>Brand Guidelines</h3>
+            <p>A clear reference document so anyone — you, a printer, a new hire — can use the brand correctly.</p>
         </div>
-
-        <div class="service-card glass-panel" data-aos="zoom-in" data-aos-delay="100">
-          <div class="service-number">04</div>
-          <i class="fa-solid fa-box-open service-icon"></i>
-          <h3>Packaging Design</h3>
-          <p>Tactile and shelf-ready packaging solutions that captivate consumers instantly.</p>
-          <ul class="service-list">
-            <li><i class="fa-solid fa-check"></i> Dieline Development</li>
-            <li><i class="fa-solid fa-check"></i> Material & Finish Consultation</li>
-            <li><i class="fa-solid fa-check"></i> 3D Render Mockups</li>
-          </ul>
+        <div class="service-card" data-aos="fade-up" data-aos-delay="180">
+            <i class="fa-solid fa-box-open"></i>
+            <h3>Packaging</h3>
+            <p>Label and packaging design that carries the brand's identity onto the shelf.</p>
         </div>
-
-        <div class="service-card glass-panel" data-aos="zoom-in" data-aos-delay="200">
-          <div class="service-number">05</div>
-          <i class="fa-solid fa-id-card service-icon"></i>
-          <h3>Corporate Collateral</h3>
-          <p>High-end physical print media and executive stationery crafted with luxury detailing.</p>
-          <ul class="service-list">
-            <li><i class="fa-solid fa-check"></i> Premium Business Cards</li>
-            <li><i class="fa-solid fa-check"></i> Letterheads & Envelopes</li>
-            <li><i class="fa-solid fa-check"></i> Pitch Decks & Proposals</li>
-          </ul>
+        <div class="service-card" data-aos="fade-up" data-aos-delay="240">
+            <i class="fa-solid fa-address-card"></i>
+            <h3>Business Cards</h3>
+            <p>Print-ready stationery — business cards, letterheads, envelopes — designed as a set.</p>
         </div>
-
-        <div class="service-card glass-panel" data-aos="zoom-in" data-aos-delay="300">
-          <div class="service-number">06</div>
-          <i class="fa-solid fa-share-nodes service-icon"></i>
-          <h3>Social Media Kits</h3>
-          <p>Cohesive multi-platform design templates optimized for digital audience engagement.</p>
-          <ul class="service-list">
-            <li><i class="fa-solid fa-check"></i> Animated Post Templates</li>
-            <li><i class="fa-solid fa-check"></i> Profile & Banner Assets</li>
-            <li><i class="fa-solid fa-check"></i> Story & Reel Systems</li>
-          </ul>
+        <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+            <i class="fa-solid fa-hashtag"></i>
+            <h3>Social Media Kits</h3>
+            <p>Templated post layouts, profile assets, and cover art so the brand stays consistent online.</p>
         </div>
-      </div>
     </div>
-  </section>
+</section>
 
-  <section id="process" class="section process-section">
-    <div class="container">
-      <div class="section-header text-center" data-aos="fade-up">
-        <span class="section-tag">Execution Roadmap</span>
-        <h2 class="section-title">The Creative Process</h2>
-      </div>
-
-      <div class="timeline">
-        <div class="timeline-item" data-aos="fade-right">
-          <div class="timeline-dot">1</div>
-          <div class="timeline-content glass-card">
-            <span class="step-badge">Phase 01</span>
-            <h3>Discovery & Research</h3>
-            <p>Auditing competitors, identifying core demographic profiles, defining brand positioning, and establishing strategic goals.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item" data-aos="fade-left">
-          <div class="timeline-dot">2</div>
-          <div class="timeline-content glass-card">
-            <span class="step-badge">Phase 02</span>
-            <h3>Exploration & Sketching</h3>
-            <p>Generating hundreds of raw concepts on paper. Testing structural forms and organic ideas without digital constraints.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item" data-aos="fade-right">
-          <div class="timeline-dot">3</div>
-          <div class="timeline-content glass-card">
-            <span class="step-badge">Phase 03</span>
-            <h3>Vector Precision & Refinement</h3>
-            <p>Digitizing top concept candidates. Applying precision grid geometry, custom typography, and functional color palettes.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item" data-aos="fade-left">
-          <div class="timeline-dot">4</div>
-          <div class="timeline-content glass-card">
-            <span class="step-badge">Phase 04</span>
-            <h3>Presentation & Real-World Testing</h3>
-            <p>Presenting brand systems in real-world contexts—3D mockups, mobile apps, billboards—to gauge overall scalability.</p>
-          </div>
-        </div>
-
-        <div class="timeline-item" data-aos="fade-right">
-          <div class="timeline-dot">5</div>
-          <div class="timeline-content glass-card">
-            <span class="step-badge">Phase 05</span>
-            <h3>Delivery & Guidelines</h3>
-            <p>Exporting full vector packages (.AI, .EPS, .SVG, .PNG), color profile matrixes, and full brand guideline manuals.</p>
-          </div>
-        </div>
-      </div>
+<!-- ================= CREATIVE PROCESS TIMELINE ================= -->
+<section class="process" id="process">
+    <div class="section-title" data-aos="fade-up">
+        <h1>Creative Process <span>Timeline</span></h1>
+        <p>Six steps from a blank page to a delivered brand.</p>
     </div>
-  </section>
-
-  <section id="gallery" class="section gallery-section dark-bg">
-    <div class="container">
-      <div class="section-header text-center" data-aos="fade-up">
-        <span class="section-tag">Archive</span>
-        <h2 class="section-title">Logo & Identity Showcase</h2>
-      </div>
-
-      <div class="filter-wrapper" data-aos="fade-up">
-        <button class="filter-btn active" data-filter="all">All Projects</button>
-        <button class="filter-btn" data-filter="minimal">Minimal</button>
-        <button class="filter-btn" data-filter="tech">Tech & SaaS</button>
-        <button class="filter-btn" data-filter="luxury">Luxury & Fashion</button>
-      </div>
-
-      <div class="gallery-grid" id="galleryGrid">
-        <div class="gallery-item" data-category="tech" data-aos="zoom-in">
-          <div class="gallery-card glass-panel">
-            <div class="gallery-thumb">
-              <div class="placeholder-graphic bg-tech-1">
-                <i class="fa-solid fa-cube"></i>
-              </div>
-              <div class="gallery-overlay">
-                <span class="cat-label">Tech & SaaS</span>
-                <h4>Nexus AI Identity</h4>
-                <button class="view-btn" data-lightbox="gallery-1"><i class="fa-solid fa-expand"></i></button>
-              </div>
-            </div>
-          </div>
+    <div class="process-track">
+        <div class="process-step" data-aos="fade-up" data-aos-delay="0">
+            <span class="step-num">01</span>
+            <h3>Research</h3>
+            <p>Understanding the client, their audience, and their competitors before drawing anything.</p>
         </div>
-
-        <div class="gallery-item" data-category="luxury" data-aos="zoom-in">
-          <div class="gallery-card glass-panel">
-            <div class="gallery-thumb">
-              <div class="placeholder-graphic bg-lux-1">
-                <i class="fa-solid fa-crown"></i>
-              </div>
-              <div class="gallery-overlay">
-                <span class="cat-label">Luxury</span>
-                <h4>Aurelia Jewelers</h4>
-                <button class="view-btn" data-lightbox="gallery-2"><i class="fa-solid fa-expand"></i></button>
-              </div>
-            </div>
-          </div>
+        <div class="process-step" data-aos="fade-up" data-aos-delay="60">
+            <span class="step-num">02</span>
+            <h3>Sketching</h3>
+            <p>Rough pencil concepts — quantity over polish, to explore as many directions as possible.</p>
         </div>
-
-        <div class="gallery-item" data-category="minimal" data-aos="zoom-in">
-          <div class="gallery-card glass-panel">
-            <div class="gallery-thumb">
-              <div class="placeholder-graphic bg-min-1">
-                <i class="fa-solid fa-circle-notch"></i>
-              </div>
-              <div class="gallery-overlay">
-                <span class="cat-label">Minimal</span>
-                <h4>Mono Minimalist Studio</h4>
-                <button class="view-btn" data-lightbox="gallery-3"><i class="fa-solid fa-expand"></i></button>
-              </div>
-            </div>
-          </div>
+        <div class="process-step" data-aos="fade-up" data-aos-delay="120">
+            <span class="step-num">03</span>
+            <h3>Concept</h3>
+            <p>Narrowing to 2–3 strong directions and explaining the reasoning behind each one.</p>
         </div>
-
-        <div class="gallery-item" data-category="tech" data-aos="zoom-in">
-          <div class="gallery-card glass-panel">
-            <div class="gallery-thumb">
-              <div class="placeholder-graphic bg-tech-2">
-                <i class="fa-solid fa-bolt"></i>
-              </div>
-              <div class="gallery-overlay">
-                <span class="cat-label">Tech & SaaS</span>
-                <h4>Hyperion Energy</h4>
-                <button class="view-btn" data-lightbox="gallery-4"><i class="fa-solid fa-expand"></i></button>
-              </div>
-            </div>
-          </div>
+        <div class="process-step" data-aos="fade-up" data-aos-delay="180">
+            <span class="step-num">04</span>
+            <h3>Vector Design</h3>
+            <p>Building the chosen concept in Illustrator — clean paths, correct proportions, and scalability.</p>
         </div>
-
-        <div class="gallery-item" data-category="luxury" data-aos="zoom-in">
-          <div class="gallery-card glass-panel">
-            <div class="gallery-thumb">
-              <div class="placeholder-graphic bg-lux-2">
-                <i class="fa-solid fa-gem"></i>
-              </div>
-              <div class="gallery-overlay">
-                <span class="cat-label">Luxury</span>
-                <h4>Verve Fragrances</h4>
-                <button class="view-btn" data-lightbox="gallery-5"><i class="fa-solid fa-expand"></i></button>
-              </div>
-            </div>
-          </div>
+        <div class="process-step" data-aos="fade-up" data-aos-delay="240">
+            <span class="step-num">05</span>
+            <h3>Presentation</h3>
+            <p>Mockups and context — showing the mark on a sign, a card, a phone screen — so it's judged in the real world.</p>
         </div>
-
-        <div class="gallery-item" data-category="minimal" data-aos="zoom-in">
-          <div class="gallery-card glass-panel">
-            <div class="gallery-thumb">
-              <div class="placeholder-graphic bg-min-2">
-                <i class="fa-solid fa-shapes"></i>
-              </div>
-              <div class="gallery-overlay">
-                <span class="cat-label">Minimal</span>
-                <h4>Kanso Architecture</h4>
-                <button class="view-btn" data-lightbox="gallery-6"><i class="fa-solid fa-expand"></i></button>
-              </div>
-            </div>
-          </div>
+        <div class="process-step" data-aos="fade-up" data-aos-delay="300">
+            <span class="step-num">06</span>
+            <h3>Delivery</h3>
+            <p>Final files in every format needed — vector, print, web — plus the brand guideline document.</p>
         </div>
-      </div>
-
-      <div class="before-after-wrapper" data-aos="fade-up">
-        <h3 class="text-center mb-4">Rebranding Evolution</h3>
-        <div class="ba-slider" id="baSlider">
-          <div class="ba-image ba-before">
-            <div class="ba-content">
-              <span>OLD BRANDING</span>
-              <div class="old-logo-mock"><i class="fa-solid fa-font"></i> Legacy Corp</div>
-            </div>
-          </div>
-          <div class="ba-image ba-after" id="baAfter">
-            <div class="ba-content">
-              <span>NEW IDENTITY</span>
-              <div class="new-logo-mock"><i class="fa-solid fa-shapes"></i> NOVA SYSTEM</div>
-            </div>
-          </div>
-          <div class="ba-handle" id="baHandle">
-            <div class="handle-line"></div>
-            <div class="handle-button"><i class="fa-solid fa-arrows-left-right"></i></div>
-          </div>
-        </div>
-      </div>
-
     </div>
-  </section>
+</section>
 
-  <section id="work" class="section work-section">
-    <div class="container">
-      <div class="section-header text-center" data-aos="fade-up">
-        <span class="section-tag">Deep Dive</span>
-        <h2 class="section-title">Featured Case Study: CyberPulse</h2>
-      </div>
+<!-- ================= LOGO GALLERY ================= -->
+<section class="gallery-section" id="gallery">
+    <div class="section-title" data-aos="fade-up">
+        <h1>Logo <span>Gallery</span></h1>
+        <p>A collection of marks across different industries — filter by category, click to view larger.</p>
+    </div>
+    <div class="gallery-filters" data-aos="fade-up">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="wordmark">Wordmarks</button>
+        <button class="filter-btn" data-filter="symbol">Symbols</button>
+        <button class="filter-btn" data-filter="emblem">Emblems</button>
+    </div>
+    <div class="logo-grid" id="logoGrid">
+        <!-- 8 logo tiles injected by JS from images/logos/logo-1.png ... logo-8.png -->
+    </div>
 
-      <div class="case-study-card glass-panel" data-aos="fade-up">
-        <div class="grid grid-2">
-          <div class="case-info">
-            <span class="badge">SaaS & Cybersecurity</span>
-            <h3>CyberPulse Cloud Platform</h3>
-            <p>Complete rebrand for a next-gen enterprise cybersecurity startup requiring visual authority, safety, and modern speed.</p>
-            
-            <div class="brand-specs">
-              <div class="spec-group">
-                <h4>Color Palette</h4>
-                <div class="swatches">
-                  <span class="swatch" style="background: #0F172A;" title="#0F172A"></span>
-                  <span class="swatch" style="background: #3B82F6;" title="#3B82F6"></span>
-                  <span class="swatch" style="background: #60A5FA;" title="#60A5FA"></span>
-                  <span class="swatch" style="background: #F8FAFC;" title="#F8FAFC"></span>
+    <!-- Before / After comparison -->
+    <div class="before-after-wrap" data-aos="fade-up">
+        <h3>Before &amp; After</h3>
+        <p>Hover the card to see the rebrand.</p>
+        <div class="before-after-card">
+            <img src="images/logos/before.png" alt="Original logo before rebrand" class="ba-before" data-fallback="🖼️">
+            <img src="images/logos/after.png" alt="Redesigned logo after rebrand" class="ba-after" data-fallback="✨">
+            <span class="ba-tag ba-tag-before">Before</span>
+            <span class="ba-tag ba-tag-after">After</span>
+        </div>
+    </div>
+</section>
+
+<!-- ================= FEATURED BRANDING PROJECTS ================= -->
+<section class="case-studies" id="projects">
+    <div class="section-title" data-aos="fade-up">
+        <h1>Featured <span>Branding Projects</span></h1>
+        <p>A closer look at three complete brand identities, start to finish.</p>
+    </div>
+    <div class="case-grid">
+
+        <div class="case-card" data-aos="fade-up">
+            <div class="case-image"><img src="images/logos/case-1.png" alt="Drinkk beverage brand identity" data-fallback="🥤"></div>
+            <div class="case-body">
+                <h3>Drinkk — Beverage Brand</h3>
+                <p class="case-story">A playful wordmark and can design for an independent beverage brand, built to stand out on a crowded shelf.</p>
+                <div class="case-palette">
+                    <span style="background:#3B82F6"></span><span style="background:#60A5FA"></span><span style="background:#0F172A"></span><span style="background:#F8FAFC"></span>
                 </div>
-              </div>
-              <div class="spec-group">
-                <h4>Typography</h4>
-                <p class="typo-spec">Plus Jakarta Sans / JetBrains Mono</p>
-              </div>
+                <p class="case-type">Typography: Poppins Bold / Inter Regular</p>
             </div>
-          </div>
+        </div>
 
-          <div class="case-preview">
-            <div class="mockup-window">
-              <div class="window-bar">
-                <span class="w-dot red"></span>
-                <span class="w-dot yellow"></span>
-                <span class="w-dot green"></span>
-              </div>
-              <div class="window-body">
-                <div class="mockup-brand-hero">
-                  <i class="fa-solid fa-shield-halved mockup-logo"></i>
-                  <span>CYBERPULSE</span>
+        <div class="case-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="case-image"><img src="images/logos/case-2.png" alt="North Kingdom emblem identity" data-fallback="🛡️"></div>
+            <div class="case-body">
+                <h3>North Kingdom — Game Emblem</h3>
+                <p class="case-story">A heraldic emblem system designed for a fictional kingdom, built to read clearly at icon size in-game.</p>
+                <div class="case-palette">
+                    <span style="background:#1E3A8A"></span><span style="background:#60A5FA"></span><span style="background:#0B1120"></span><span style="background:#E2E8F0"></span>
                 </div>
-              </div>
+                <p class="case-type">Typography: Cinzel / Custom lettering</p>
             </div>
-          </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="section stats-section dark-bg">
-    <div class="container">
-      <div class="grid grid-4 text-center">
-        <div class="stat-card glass-card" data-aos="fade-up" data-aos-delay="100">
-          <div class="stat-number" data-target="150">0</div>
-          <div class="stat-label">Projects Completed</div>
-        </div>
-        <div class="stat-card glass-card" data-aos="fade-up" data-aos-delay="200">
-          <div class="stat-number" data-target="85">0</div>
-          <div class="stat-label">Global Clients</div>
-        </div>
-        <div class="stat-card glass-card" data-aos="fade-up" data-aos-delay="300">
-          <div class="stat-number" data-target="8">0</div>
-          <div class="stat-label">Years Experience</div>
-        </div>
-        <div class="stat-card glass-card" data-aos="fade-up" data-aos-delay="400">
-          <div class="stat-number" data-target="14">0</div>
-          <div class="stat-label">Design Awards</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section testimonials-section">
-    <div class="container">
-      <div class="section-header text-center" data-aos="fade-up">
-        <span class="section-tag">Endorsements</span>
-        <h2 class="section-title">What Clients Say</h2>
-      </div>
-
-      <div class="grid grid-2">
-        <div class="testimonial-card glass-panel" data-aos="fade-right">
-          <div class="stars">★★★★★</div>
-          <p class="quote">"The identity system engineered for our company elevated our market perception overnight. Investors specifically cited our pristine visual presentation during our Series A."</p>
-          <div class="client-meta">
-            <div class="avatar"><i class="fa-solid fa-user-tie"></i></div>
-            <div>
-              <div class="client-name">Marcus Vance</div>
-              <div class="client-title">CEO, Nexus Systems</div>
+        <div class="case-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="case-image"><img src="images/logos/case-3.png" alt="Personal logo identity" data-fallback="✍️"></div>
+            <div class="case-body">
+                <h3>Ayham — Personal Mark</h3>
+                <p class="case-story">A monogram identity built for this portfolio — a single mark that reads clearly at 32px or 320px.</p>
+                <div class="case-palette">
+                    <span style="background:#3B82F6"></span><span style="background:#0F172A"></span><span style="background:#F8FAFC"></span><span style="background:#60A5FA"></span>
+                </div>
+                <p class="case-type">Typography: Outfit Bold</p>
             </div>
-          </div>
         </div>
 
-        <div class="testimonial-card glass-panel" data-aos="fade-left">
-          <div class="stars">★★★★★</div>
-          <p class="quote">"An absolute masterclass in brand architecture. The vector precision, guidelines manual, and complete stationery set were delivered flawlessly."</p>
-          <div class="client-meta">
-            <div class="avatar"><i class="fa-solid fa-user-ninja"></i></div>
-            <div>
-              <div class="client-name">Elena Rostova</div>
-              <div class="client-title">Founder, Aurelia Fine Jewelry</div>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
-  </section>
+</section>
 
-  <section class="section faq-section dark-bg">
-    <div class="container">
-      <div class="section-header text-center" data-aos="fade-up">
-        <span class="section-tag">Questions</span>
-        <h2 class="section-title">Frequently Asked Questions</h2>
-      </div>
-
-      <div class="faq-accordion">
-        <div class="faq-item glass-panel" data-aos="fade-up">
-          <button class="faq-question">
-            <span>What deliverables are included in a full brand package?</span>
-            <i class="fa-solid fa-chevron-down"></i>
-          </button>
-          <div class="faq-answer">
-            <p>You receive source vector files (.AI, .EPS, .SVG), web-ready assets (.PNG, .JPG), color specification sheets (RGB, CMYK, Pantone), full typography rules, and a comprehensive Brand Guideline PDF manual.</p>
-          </div>
+<!-- ================= STATS ================= -->
+<section class="stats" id="stats">
+    <div class="stats-grid">
+        <div class="stat-card" data-aos="fade-up">
+            <div class="stat-number" data-count="40">0</div>
+            <p>Projects Completed</p>
         </div>
-
-        <div class="faq-item glass-panel" data-aos="fade-up">
-          <button class="faq-question">
-            <span>How long does a typical logo identity project take?</span>
-            <i class="fa-solid fa-chevron-down"></i>
-          </button>
-          <div class="faq-answer">
-            <p>Standard timelines range between 3 to 6 weeks, depending on the scope of deliverables, feedback iterations, and market research depth required.</p>
-          </div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="80">
+            <div class="stat-number" data-count="25">0</div>
+            <p>Happy Clients</p>
         </div>
-
-        <div class="faq-item glass-panel" data-aos="fade-up">
-          <button class="faq-question">
-            <span>Who retains full legal copyright ownership of final designs?</span>
-            <i class="fa-solid fa-chevron-down"></i>
-          </button>
-          <div class="faq-answer">
-            <p>Upon final invoice clearance, 100% intellectual property rights and full copyright ownership transfer exclusively to you.</p>
-          </div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="160">
+            <div class="stat-number" data-count="4">0</div>
+            <p>Years of Experience</p>
         </div>
-      </div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="240">
+            <div class="stat-number" data-count="3">0</div>
+            <p>Design Awards</p>
+        </div>
     </div>
-  </section>
+</section>
 
-  <section id="contact" class="section contact-cta-section">
-    <div class="container text-center" data-aos="zoom-in">
-      <div class="cta-box glass-panel">
-        <span class="section-tag">Start Your Transformation</span>
-        <h2>Ready to Build an Unforgettable Brand?</h2>
-        <p>Let's collaborate to engineer a distinctive visual identity that commands market leadership.</p>
-        <a href="mailto:contact@aurastudio.com" class="btn btn-primary btn-glow btn-lg">
-          <i class="fa-solid fa-paper-plane"></i> Initialize Consultation
+<!-- ================= TESTIMONIALS ================= -->
+<section class="testimonials" id="testimonials">
+    <div class="section-title" data-aos="fade-up">
+        <h1>Client <span>Testimonials</span></h1>
+    </div>
+    <div class="testimonial-grid">
+        <div class="testimonial-card" data-aos="fade-up">
+            <i class="fa-solid fa-quote-left"></i>
+            <p>Ayham took a vague idea and turned it into a logo that actually looks like us. The whole process felt organized from day one.</p>
+            <h4>— Independent Beverage Founder</h4>
+        </div>
+        <div class="testimonial-card" data-aos="fade-up" data-aos-delay="100">
+            <i class="fa-solid fa-quote-left"></i>
+            <p>What stood out was the explanation behind every choice — nothing felt random. The brand guideline doc alone was worth it.</p>
+            <h4>— Small Business Owner</h4>
+        </div>
+        <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200">
+            <i class="fa-solid fa-quote-left"></i>
+            <p>Fast revisions, clear communication, and the final mark scales perfectly from a favicon to a storefront sign.</p>
+            <h4>— Startup Co-Founder</h4>
+        </div>
+    </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq" id="faq">
+    <div class="section-title" data-aos="fade-up">
+        <h1>Frequently Asked <span>Questions</span></h1>
+    </div>
+    <div class="faq-list" data-aos="fade-up">
+        <div class="faq-item">
+            <button class="faq-question">
+                How many logo concepts do I get to choose from?
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer"><p>Typically 2–3 distinct directions after the research phase, each with a short rationale, so you're choosing between real strategies, not just pictures.</p></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">
+                What files do I receive at the end?
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer"><p>Vector source files (AI/SVG), print-ready PDFs, and web-optimized PNGs in color, black, and white versions, plus the brand guideline document.</p></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">
+                How long does a full identity project take?
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer"><p>A logo alone usually takes 1–2 weeks. A full identity system with guidelines and stationery typically runs 3–4 weeks, depending on revisions.</p></div>
+        </div>
+        <div class="faq-item">
+            <button class="faq-question">
+                Do you offer revisions?
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer"><p>Yes — every project includes a set number of revision rounds at each stage, so the direction can be refined before moving to final files.</p></div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= CONTACT CTA ================= -->
+<section class="contact-cta" id="contact">
+    <div class="contact-cta-inner" data-aos="zoom-in">
+        <h1>Have a Brand Worth <span>Building?</span></h1>
+        <p>Let's talk about what your logo needs to say, and who it needs to say it to.</p>
+        <a href="https://api.whatsapp.com/send/?phone=962790062346&text=Hi+Ayham%21+I%27d+like+to+talk+about+a+branding+project.&type=phone_number&app_absent=0" class="btn-primary">
+            <i class="fa-brands fa-whatsapp"></i> Start the Conversation
         </a>
-      </div>
     </div>
-  </section>
+</section>
 
-  <button class="scroll-top" id="scrollTopBtn" aria-label="Scroll to top">
-    <i class="fa-solid fa-arrow-up"></i>
-  </button>
-
-  <footer class="footer-section">
-    <div class="container">
-      <div class="footer-bottom text-center">
-        <p>&copy; 2026 Aura Studio. Engineered with precision. All rights reserved.</p>
-      </div>
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <h3>BRAND<span>.</span></h3>
+            <p>Branding &amp; logo design by Ayham Nidal Dabdoub.</p>
+        </div>
+        <div class="footer-socials">
+            <a href="tel:+962790062346"><i class="fa fa-phone" aria-hidden="true"></i></a>
+            <a href="https://www.instagram.com/ayham.dabdoub/"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.linkedin.com/in/ayham-nidal-dabdoub-54457a252/"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="index.html"><i class="fa-solid fa-house"></i></a>
+        </div>
     </div>
-  </footer>
+    <p class="footer-bottom">&copy; <span id="footerYear"></span> Ayham Nidal Dabdoub. All rights reserved.</p>
+</footer>
 
-  <div class="lightbox" id="lightboxModal">
-    <span class="lightbox-close" id="lightboxClose">&times;</span>
-    <div class="lightbox-content" id="lightboxContent"></div>
-  </div>
+<!-- ================= LIGHTBOX (shared) ================= -->
+<div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+    <img src="" alt="" id="lightboxImage">
+</div>
 
-  <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
-  <script src="app4.js"></script>
+<!-- ================= SCROLL TO TOP ================= -->
+<button id="scrollTopBtn" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<!-- ================= SCRIPTS ================= -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({ duration: 900, once: true, offset: 100 });
+</script>
+<script src="app4.js"></script>
+
 </body>
 </html>
