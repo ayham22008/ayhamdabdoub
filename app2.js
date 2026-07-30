@@ -336,7 +336,6 @@ let controls = null;
    MODELS
 ========================================== */
 
-
 const MODELS = {
 
 north:
@@ -352,7 +351,6 @@ south:
 "https://media.githubusercontent.com/media/ayham22008/ayhamdabdoub/main/images/zaid.glb"
 
 };
-
 
 
 
