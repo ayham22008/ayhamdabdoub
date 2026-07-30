@@ -303,7 +303,7 @@ function closeLightbox() {
     }
     /* 🔴 MODEL PATH */
     loader.load(
-      "images/bear.glb",
+      "https://media.githubusercontent.com/media/ayham22008/ayhamdabdoub/main/images/bear.glb",
       function (gltf) {
         if (model) {
           scene.remove(model);
