@@ -339,22 +339,17 @@ let controls = null;
 
 const MODELS = {
 
-
 north:
-"images/bahaa.glb",
-
+"https://media.githubusercontent.com/media/ayham22008/ayhamdabdoub/main/images/bahaa.glb",
 
 east:
-"images/ayham.glb",
-
+"https://media.githubusercontent.com/media/ayham22008/ayhamdabdoub/main/images/ayham.glb",
 
 west:
-"images/lalo.glb",
-
+"https://media.githubusercontent.com/media/ayham22008/ayhamdabdoub/main/images/lalo.glb",
 
 south:
-"images/zaid.glb"
-
+"https://media.githubusercontent.com/media/ayham22008/ayhamdabdoub/main/images/zaid.glb"
 
 };
 

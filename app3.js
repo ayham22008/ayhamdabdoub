@@ -146,7 +146,7 @@ function closeLightbox() {
     tile.setAttribute('data-aos', 'fade-up');
  
   const video = document.createElement('video');
-video.src = `images/${i}.mp4`;
+video.src = `https://media.githubusercontent.com/media/ayham22008/ayhamdabdoub/main/images/${i}.mp4`;
 
 video.autoplay = true;
 video.loop = true;
