@@ -207,7 +207,6 @@ function closeLightbox() {
     { file: 'logo-5.png', category: 'symbol',   label: '2D character icon' },
     { file: 'logo-6.png', category: 'emblem',   label: 'West Kingdom emblem' },
     { file: 'logo-7.png', category: 'wordmark', label: 'South Kingdom wordmark' },
-    { file: 'logo-8.png', category: 'symbol',   label: 'War of Knowledge symbol' }
   ];
 
   logos.forEach(item => {

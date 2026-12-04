@@ -1,21 +1,3 @@
-<!--
-=============================================================
-  AYHAM DABDOUB — SCRIPT WRITING & STORYTELLING
-  story.html
-  ---------------------------------------------------------
-  Same design system as the rest of the portfolio, themed
-  Luxury Gold (#FACC15 / #EAB308) on a dark cinematic
-  background. Went with gold over the deep-blue option since
-  logo.html already owns blue as its signature color — gold
-  also reads more "manuscript/typewriter ink" for a writing
-  page, paired here with a starfield for the cinematic feel.
-  Styled by style6.css, behavior driven by app6.js.
-  Sections: Hero (animated book + typing effect) → Philosophy
-  → Specialties → Creative Process → Story Structure →
-  Featured Scripts → Character/World/Dialogue → Story Gallery
-  → Writing Tips → Stats → Testimonials → Contact → Footer.
-=============================================================
--->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -29,20 +11,13 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
-
-<!-- ================= LOADING SCREEN ================= -->
-<div class="loading-screen" id="loadingScreen">
-    <div class="loader-mark"><i class="fa-solid fa-feather-pointed"></i></div>
-    <div class="loader-bar"><span></span></div>
-</div>
-
 <!-- ================= MOUSE-FOLLOW GLOW ================= -->
 <div class="mouse-glow" id="mouseGlow" aria-hidden="true"></div>
 
 <!-- ================= NAVBAR ================= -->
 <header>
 <nav>
-<h2 class="logo">STORY<span>.</span></h2>
+<h2 class="logo"><a href="#home" class="nav-link">STORY<span>.</span></a></h2>
 <div class="nav-actions">
 <button id="theme-btn" type="button" aria-label="Toggle theme">🌙</button>
 <button id="nav-burger" type="button" aria-label="Toggle menu"><span></span><span></span><span></span></button>
@@ -283,11 +258,12 @@
         <div class="stat-card" data-aos="fade-up"><div class="stat-number" data-count="50">0</div><p>Scripts Written</p></div>
         <div class="stat-card" data-aos="fade-up" data-aos-delay="80"><div class="stat-number" data-count="15">0</div><p>Stories Created</p></div>
         <div class="stat-card" data-aos="fade-up" data-aos-delay="160"><div class="stat-number" data-count="30">0</div><p>Projects</p></div>
-        <div class="stat-card" data-aos="fade-up" data-aos-delay="240"><div class="stat-number" data-count="2">0</div><p>Awards</p></div>
+        <div class="stat-card" data-aos="fade-up" data-aos-delay="240"><div class="stat-number" data-count="0">0</div><p>Awards</p></div>
     </div>
 </section>
 
-<!-- ================= TESTIMONIALS ================= -->
+<!--
+ ================= TESTIMONIALS ================= 
 <section class="testimonials" id="testimonials">
     <div class="section-title" data-aos="fade-up">
         <h1>What <span>Clients Say</span></h1>
@@ -298,7 +274,7 @@
         <div class="testimonial-card" data-aos="fade-up" data-aos-delay="200"><i class="fa-solid fa-quote-left"></i><p>The ad script landed the joke exactly where we wanted it to land.</p><h4>— Brand Manager</h4></div>
     </div>
 </section>
-
+-->
 <!-- ================= CONTACT CTA ================= -->
 <section class="contact-cta" id="contact">
     <div class="contact-cta-inner" data-aos="zoom-in">
@@ -321,10 +297,9 @@
             <a href="tel:+962790062346"><i class="fa fa-phone" aria-hidden="true"></i></a>
             <a href="https://www.instagram.com/ayham.dabdoub/"><i class="fa-brands fa-instagram"></i></a>
             <a href="https://www.linkedin.com/in/ayham-nidal-dabdoub-54457a252/"><i class="fa-brands fa-linkedin"></i></a>
-            <a href="index.html"><i class="fa-solid fa-house"></i></a>
+            <a href="https://ayham22008.github.io/ayhamdabdoub/"><i class="fa-solid fa-house"></i></a>
         </div>
     </div>
-    <p class="footer-bottom">&copy; <span id="footerYear"></span> Ayham Nidal Dabdoub. All rights reserved.</p>
 </footer>
 
 <!-- ================= LIGHTBOX (shared) ================= -->
